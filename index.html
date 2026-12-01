@@ -212,7 +212,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://taughttotrade.com/#org","name":"Taught to Trade","alternateName":"taughttotrade","url":"https://taughttotrade.com/","description":"Teardowns of popular TradingView indicators: what they actually compute and where they fail. Free open-source Pine Script tools. Education only, no signals.","sameAs":["https://www.tradingview.com/u/taughttotrade/","https://taughttotrade.gumroad.com/"]},{"@type":"WebSite","@id":"https://taughttotrade.com/#site","name":"Taught to Trade","alternateName":"taughttotrade.com","url":"https://taughttotrade.com/","publisher":{"@id":"https://taughttotrade.com/#org"}}]}</script></head>
 <body>
-<p class="announce"><span class="hide-sm">Free: </span><span data-count="explainers">49</span> indicator teardowns, a repaint checker and <span data-count="scripts">13</span> open-source scripts.<span class="hide-sm"> No buy/sell signals, ever.</span></p>
+<p class="announce"><span class="hide-sm">Free: </span><span data-count="explainers">50</span> indicator teardowns, a repaint checker and <span data-count="scripts">13</span> open-source scripts.<span class="hide-sm"> No buy/sell signals, ever.</span></p>
 <header class="topbar">
 <div class="wrap">
 <a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a>
@@ -256,7 +256,7 @@ buy = crossover(<mark>ema(price, 1)</mark>, stop)</code></pre>
 <div class="wrap">
 <div class="ticks" aria-hidden="true"></div>
 <dl class="ledger">
-<div><dt>Free teardowns</dt><dd data-count="explainers">49</dd></div>
+<div><dt>Free teardowns</dt><dd data-count="explainers">50</dd></div>
 <div><dt>Open-source scripts</dt><dd data-count="scripts">13</dd></div>
 <div><dt>Buy/sell signals</dt><dd>0</dd></div>
 <div><dt>Teardown Letter</dt><dd>$19<small>/month</small></dd></div>
@@ -366,6 +366,7 @@ buy = crossover(<mark>ema(price, 1)</mark>, stop)</code></pre>
 <li><a class="row-link" href="/fibonacci-bollinger-bands"><span class="row-name">Fibonacci Bollinger Bands by Rashad, explained from the source</span><span class="row-desc">How Rashad&#x27;s Fibonacci Bollinger Bands indicator works, from its published source: a 200-bar volume-weighted centre, twelve bands at fixed fractions of three standard deviations, what the ratios add, and where it fails.</span><span class="row-tag">Rashad</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li><a class="row-link" href="/candlestick-patterns-identified"><span class="row-name">Candlestick Patterns Identified by repo32, explained from the source</span><span class="row-desc">How repo32&#x27;s Candlestick Patterns Identified indicator works, from its published source: the rule behind each of its 15 patterns, why 8 of them never appear on charts without gaps, what changes before the bar closes, and where it fails.</span><span class="row-tag">repo32</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li><a class="row-link" href="/macd-sma-200-strategy-chartart"><span class="row-name">MACD + SMA 200 Strategy by ChartArt, explained from the source</span><span class="row-desc">How the MACD + SMA 200 Strategy (by ChartArt) works, from its published source: a MACD made of simple averages, one condition written twice, stop orders that act as market orders, no exit rule, and where it fails.</span><span class="row-tag">ChartArt</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
+<li><a class="row-link" href="/pine-script-v5-to-v6"><span class="row-name">Pine Script v5 to v6: what changes, what breaks, and what changes without telling you</span><span class="row-desc">Converting a Pine Script from v5 to v6 on TradingView: how the built-in converter works, the changes that stop a script compiling (bool na, implicit bool casts, the removed when parameter, transp), and the ones that compile and quietly change results (lazy and/or, strategy margin 100, strategy.exit levels, const division, timeframe.period).</span><span class="row-tag">Pine v6</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 </ol>
 </div>
 </section>
