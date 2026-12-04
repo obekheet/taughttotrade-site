@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1526">
+<meta name="description" content="TradingView&#x27;s validate_pine_script (its MCP Pine tool) and the Pine Editor tell you a script compiles. They do not tell you it repaints, looks ahead, or fills trades that could never happen. The three layers of checking, what each one sees, and what only a chart run shows.">
+<link rel="canonical" href="https://taughttotrade.com/pine-script-validator">
+<title>My Pine Script is valid. What did TradingView&#x27;s validator actually check? | Taught to Trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#0e1526;--ink-2:#0a0f1c;--panel:#141e33;--paper:#f5f2ea;--mist:#bdc5d5;--dim:#8b95a8;--blue:#2f6fed;--blue-soft:#8fb0ff;--amber:#e8a13c;--line:rgba(245,242,234,.12);--line-strong:rgba(245,242,234,.28);--max:1180px;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-weight:300;letter-spacing:-.025em;text-wrap:balance}
+.wrap{width:100%;max-width:calc(var(--max) + 64px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:768px){.wrap{padding-left:32px;padding-right:32px}}
+.kicker,.nav a,.btn,.button,.textlink{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.kicker{color:var(--dim);margin:0 0 18px}.kicker a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line-strong)}.kicker a:hover{color:var(--paper)}
+.announce{margin:0;border-bottom:1px solid var(--line);text-align:center;font:500 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding:10px 16px}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(14,21,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{text-decoration:none;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font:400 .66rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.nav{display:flex;align-items:center;gap:22px}.nav a{text-decoration:none;color:var(--mist)}.nav a:hover{color:var(--paper)}
+@media(max-width:700px){.nav a:not(.btn):not(.nav-prices){display:none}.nav{gap:16px}}@media(max-width:520px){.brand small,.btn-long{display:none}}@media(max-width:420px){.nav .btn{padding:0 12px}}
+.btn,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid var(--line-strong);border-radius:2px;text-decoration:none;color:var(--paper);background:transparent;cursor:pointer;text-align:center}
+.btn:hover,.button:hover{border-color:var(--paper)}
+.btn.primary,.button:not(.secondary){background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover,.button:not(.secondary):hover{background:#3f7cf5}
+.textlink{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:3px;white-space:nowrap}.textlink:hover{border-color:var(--paper)}
+.ticks{height:16px;border-bottom:1px solid var(--line-strong);background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 100%) left bottom/calc(100% / 12) 14px repeat-x,repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%) left bottom/calc(100% / 60) 6px repeat-x}
+footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56px 32px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.foot-top .tag{margin:0;font-size:clamp(1.4rem,1.1rem + 1.2vw,2.2rem);font-weight:300;letter-spacing:-.02em}.foot-top .tag em{font-style:normal;color:var(--blue-soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding-block:34px}
+@media(min-width:900px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cols h3{font:500 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.cols a{text-decoration:none;color:var(--mist);font-size:.94rem}.cols a:hover{color:var(--paper)}
+.legal{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:400 .72rem/1.6 var(--mono);color:var(--dim)}.legal p{margin:0;max-width:80ch}
+@media(max-width:640px){.hide-sm{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style>
+<style>
+.article-page{padding-block:clamp(56px,8vw,104px)}
+.article{width:100%;max-width:calc(720px + 2 * 16px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.article h1{font-size:clamp(2.4rem,1.7rem + 3vw,4.2rem);line-height:1.04;margin:0 0 34px}
+.article h2{font-size:clamp(1.5rem,1.25rem + 1vw,2.1rem);line-height:1.15;margin:64px 0 18px;padding-top:22px;border-top:1px solid var(--line)}
+.article h3{font-size:1.3rem;margin:36px 0 12px}
+.article p,.article li{color:var(--mist);font-size:1.03rem;line-height:1.8}
+.article p{margin:0 0 22px}.article strong{color:var(--paper);font-weight:600}
+.article a{color:var(--blue-soft)}
+.article ul,.article ol{margin:0 0 28px;padding-left:1.3rem}.article li{margin:0 0 10px;padding-left:4px}
+.article pre{margin:24px 0 30px;padding:18px 20px;overflow-x:auto;border:1px solid var(--line);background:var(--panel);color:var(--paper);font:400 .9rem/1.7 var(--mono);white-space:pre-wrap}
+.article code{font-family:var(--mono);font-size:.92em}
+.article .table-wrap{overflow-x:auto;margin:24px 0 30px}
+.article table{width:100%;border-collapse:collapse;font-size:.94rem}
+.article th,.article td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mist)}
+.article thead th{font:500 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom-color:var(--line-strong)}
+.article .disclaimer{margin-top:46px;color:var(--dim);font-size:.88rem}
+.article-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:34px}
+.article-actions .back{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:3px}
+.article-actions .back:hover{border-color:var(--paper)}
+@media(max-width:520px){.article h2{margin-top:52px}.article-actions .button{width:100%}}
+</style>
+<style>
+.article .also-explained{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}
+.article .also-explained a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.article .also-explained a:hover{color:#8bb0ff}
+</style>
+</head>
+<body>
+<p class="announce"><span class="hide-sm">Free: </span>indicator teardowns, a repaint checker and open-source scripts.<span class="hide-sm"> No buy/sell signals, ever.</span></p>
+<header class="topbar"><div class="wrap"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="https://taughttotrade.com/#explainers">Explainers</a><a href="https://taughttotrade.com/#scripts">Scripts</a><a class="nav-prices" href="https://taughttotrade.com/#prices">Prices</a><a class="btn primary" href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=header&amp;utm_campaign=pine-script-validator" target="_blank" rel="nofollow noopener">Subscribe<span class="btn-long"> $19/mo</span></a></nav></div></header>
+<main id="top" class="article-page"><article class="article">
+<p class="kicker"><a href="https://taughttotrade.com/#explainers">Explainers</a> / My Pine Script is valid. What did the va</p>
+<h1>My Pine Script is valid. What did the validator actually check?</h1>
+<p>Since November 2026 a chatbot connected to TradingView's own MCP server can call a tool named <code>validate_pine_script</code>, read the errors, change the code and call it again until the script is valid. TradingView's documentation describes exactly that loop: validate until valid, then run or backtest, then save if you ask. For anyone on a paid plan, "my script won't compile" is now a problem a chatbot fixes for free.</p>
+<p>That is good news, and it moves the question. A valid script is one the compiler accepts. It is not a script that does what its name says, and it is not a backtest that could have happened. This page splits checking into three layers, says what each one sees, and says what only a chart shows.</p>
+<h2>Layer 1: the compiler (the validator and the Pine Editor)</h2>
+<p>What the documentation says the validator returns: a yes or no, a list of <code>errors</code> and a list of <code>warnings</code>. Each message carries a line and a column. Errors stop the script. The docs say plainly that warnings don't block running or saving.</p>
+<p>What that layer catches:</p>
+<ul><li>syntax, types, and names that do not exist in your Pine version</li><li>arguments of the wrong type, missing required arguments</li><li>some patterns the compiler knows are risky, as warnings. The common one: calling <code>ta.ema()</code> or a similar function inside an <code>if</code> block, so it only sees some bars. The compiler warns that the function should be called on each calculation for consistency. It still runs.</li></ul>
+<p>What it does not try to catch: the words "repaint" and "lookahead" appear nowhere in the MCP documentation for the Pine tools (read 2026-12-04). That is not a flaw. A compiler checks that code is legal, not that its results could have been known at the time.</p>
+<p>One practical point. A chatbot told to "fix the errors" stops when the error list is empty. The warnings are still there. Read them yourself.</p>
+<h2>Layer 2: pattern checks (linters)</h2>
+<p>A linter reads the source text and flags lines that look like known problems. Free, open-source ones exist for Pine. For example, the MIT-licensed <a href="https://github.com/edgeless-ai/pinescript-mcp" target="_blank" rel="noopener">pinescript-mcp</a> has a repaint check whose rules cover:</p>
+<ul><li><code>request.security()</code> with <code>lookahead = barmerge.lookahead_on</code> and no <code>[1]</code> offset on the requested value</li><li><code>timenow</code>, which differs between a history bar and a live one</li><li><code>barstate</code> conditions used without a guard</li><li><code>varip</code> variables, which keep values between ticks of the live bar</li><li><code>calc_on_every_tick</code> in a strategy</li></ul>
+<p>Our own <a href="/repaint-checker">repaint checker</a> does the same kind of thing in your browser.</p>
+<p>The catch with any pattern check, human or machine, is that it has to know the safe form of each pattern. TradingView's own docs give the non-repainting way to read a higher timeframe as <code>close[1]</code> with <code>lookahead_on</code>. One free AI auditor's published sample report marks <code>lookahead_on</code> as critical and tells you to switch it off. Without the offset, <code>lookahead_off</code> repaints on the live bar. Same line of code, opposite advice. The documentation is the tie-breaker, not the tool.</p>
+<h2>Layer 3: what only a chart run shows</h2>
+<p>These are the problems that compile cleanly, pass a pattern check, and still make the script behave differently live than on history.</p>
+<h3>A timeframe input that is not a timeframe</h3>
+<p>Many popular multi-timeframe scripts take a timeframe input, fetch the price from that timeframe, and then compute the average on chart bars. A "50 on the weekly" from a daily chart then spans about 10 weeks, not 50. No line looks wrong. You see it by putting the script next to the same indicator built on the real higher timeframe. We have found this in more than one old script with tens of thousands of boosts (see <a href="/moving-average-cross-alert-mtf-chartart">Moving Average Cross Alert MTF</a>).</p>
+<h3>History against live</h3>
+<p>On history, a script runs once per bar on final values. On the live bar it runs on every update. A marker built on the current bar's close can appear and vanish several times before the close. Nothing in the code is illegal. You see it by watching a few live bars on a short timeframe, or by comparing what the chart showed live with the same bars after a reload.</p>
+<h3>Fills a backtest assumes</h3>
+<p><code>strategy()</code> defaults to zero commission and zero slippage. <code>process_orders_on_close = true</code> fills on the close of the bar that produced the signal. Both compile. Whether you could have been filled there is a question about your market, not the code. You see it in the List of Trades by comparing fills with the bar that signalled.</p>
+<h3>When an alert fires</h3>
+<p>An alert can fire on the first tick that makes a condition true, even if the bar closes the other way. The chart after the close may show no signal where you got an alert. You see it by setting the alert, letting it fire, and comparing with the chart afterwards.</p>
+<h2>What to do with a valid script</h2>
+<ol><li>Read the warnings, not only the errors.</li><li>Run a pattern check, and check each flag against TradingView's documentation before you change anything.</li><li>Do the chart checks above: the timeframe test for any MTF input, a few live bars, the List of Trades, one real alert.</li></ol>
+<p>The first two are free and fast. The third takes time, and it is the part we do in the Pine Script Audit below: line numbers, what happens, and how to see each issue on your own chart. The audit is written by an AI model working through a fixed checklist, and it says what it could not check.</p>
+<h2>Where it fails</h2>
+<ul><li><strong>This page describes documentation, not tests of the tools.</strong> What the validator returns is quoted from TradingView's MCP documentation as of 2026-12-04; the toolset is in beta and may change.</li><li><strong>We did not run the MCP tools for this page.</strong> TradingView's terms make the MCP server personal use only, so no output from it appears here.</li><li><strong>Linters differ.</strong> The rule list above is from one open-source linter's source code; others cover more or less. A clean lint result is not a clean script.</li><li><strong>The AI auditor example is one published sample.</strong> It shows how a pattern check can give the wrong fix. It says nothing about how that tool behaves on other scripts.</li><li><strong>Layer 3 is not a complete list.</strong> A script can pass every check here and still be wrong in a way specific to its logic.</li><li><strong>Passing checks says nothing about results.</strong> An honest backtest of a weak idea is still a weak idea.</li></ul>
+<p><em>Educational only. Not financial advice. Nothing here is a recommendation to buy or sell anything, and nothing here says that a script which passes these checks is correct or safe to trade. Pine Script and TradingView are products of TradingView, Inc. This page describes them in our own words and is not affiliated with TradingView or with any tool mentioned.</em></p>
+<p class="also-explained">Also explained: <a href="/repaint-checker">Repaint checker</a>, <a href="/vwap">VWAP</a>, <a href="/supertrend">Supertrend</a>, <a href="/rsi">RSI</a>, <a href="/ut-bot-alerts">UT Bot Alerts</a>, <a href="/nadaraya-watson-envelope">Nadaraya-Watson Envelope</a>, <a href="/squeeze-momentum">Squeeze Momentum</a>, <a href="/repainting">What is repainting on TradingView?</a>, <a href="/tradingview-backtest-accuracy">Is TradingView backtesting accurate?</a>, <a href="/chandelier-exit">Chandelier Exit</a>, <a href="/wavetrend">WaveTrend Oscillator</a>, <a href="/qqe-mod">QQE MOD</a>, <a href="/pivot-points-high-low">Pivot highs and lows</a>, <a href="/hull-suite">Hull Suite</a>, <a href="/range-filter">Range Filter</a>, <a href="/twin-range-filter">Twin Range Filter</a>, <a href="/halftrend">HalfTrend</a>, <a href="/zigzag">ZigZag++</a>, <a href="/ssl-hybrid">SSL Hybrid</a>, <a href="/cm-macd-mtf">CM MacD Ultimate MTF</a>, <a href="/volume-profile-fixed-range">Volume Profile / Fixed Range</a>, <a href="/adx-and-di">ADX and DI</a>, <a href="/support-resistance-channels-lonesometheblue">Support Resistance Channels</a>, <a href="/market-structure-break-order-block-emrekb">Market Structure Break &amp; Order Block</a>, <a href="/order-block-finder-wugamlo">Order Block Finder</a>, <a href="/pivot-point-supertrend">Pivot Point SuperTrend</a>, <a href="/trendlines-with-breaks">Trendlines with Breaks [LuxAlgo]</a>, <a href="/divergence-for-many-indicators">Divergence for Many Indicators</a>, <a href="/tradingview-script-selling-terms">TradingView script selling terms</a>, <a href="/support-and-resistance-levels-with-breaks">Support and Resistance Levels with Break</a>, <a href="/liquidity-swings-luxalgo">Liquidity Swings [LuxAlgo]</a>, <a href="/pine-script-errors">Pine Script errors</a>, <a href="/breakout-probability-expo">Breakout Probability (Expo)</a>, <a href="/ai-pine-script-checks">Did ChatGPT or Claude write your Pine Sc</a>, <a href="/lorentzian-classification">Lorentzian Classification</a>, <a href="/supertrend-ai-clustering">SuperTrend AI (Clustering)</a>, <a href="/machine-learning-adaptive-supertrend">Machine Learning Adaptive SuperTrend</a>, <a href="/dynamic-swing-anchored-vwap">Dynamic Swing Anchored VWAP</a>, <a href="/support-and-resistance-power-channel">Support and Resistance Power Channel by </a>, <a href="/support-and-resistance-high-volume-boxes">Support and Resistance (High Volume Boxe</a>, <a href="/trendline-breakouts-with-targets">Trendline Breakouts With Targets by Char</a>, <a href="/breakout-finder">Breakout Finder by LonesomeTheBlue</a>, <a href="/volume-flow-indicator">Volume Flow Indicator by LazyBear</a>, <a href="/fvg-order-blocks">FVG Order Blocks by BigBeluga</a>, <a href="/williams-vix-fix">CM_Williams_Vix_Fix by ChrisMoody</a>, <a href="/bollinger-rsi-double-strategy">Bollinger + RSI Double Strategy by Chart</a>, <a href="/ultimate-moving-average-mtf">Ultimate Moving Average MTF by ChrisMood</a>, <a href="/fibonacci-bollinger-bands">Fibonacci Bollinger Bands by Rashad</a>, <a href="/candlestick-patterns-identified">Candlestick Patterns Identified by repo3</a>, <a href="/macd-sma-200-strategy-chartart">MACD + SMA 200 Strategy by ChartArt</a>, <a href="/pine-script-v5-to-v6">Pine Script v5 to v6</a>, <a href="/moving-average-cross-alert-mtf-chartart">Moving Average Cross Alert, Multi-Timefr</a>, <a href="/wavetrend-oscillator-lazybear">WaveTrend Oscillator [WT] by LazyBear</a>, <a href="/wavetrend-with-crosses-lazybear">WaveTrend with Crosses [LazyBear]</a>, <a href="/cm-price-action-bars-chrismoody">CM_Price-Action-Bars by ChrisMoody</a>, <a href="/rsi-candles-glaz">RSI Candles by glaz</a>, <a href="/cm-rsi-2-strategy-lower-chrismoody">CM RSI-2 Strategy Lower Indicator by Chr</a>, <a href="/cm-stochastic-mtf-chrismoody">CM Stochastic Multi-TimeFrame by ChrisMo</a>, <a href="/cm-ultimate-rsi-mtf-chrismoody">CM_Ultimate RSI Multi Time Frame by Chri</a>, <a href="/tonyux-ema-scalper">TonyUX EMA Scalper - Buy / Sell by tux</a>, <a href="/macd-4c-vkno422">MACD 4C by vkno422</a></p>
+<div class="audit-offer next-step">
+<h2>Next steps</h2>
+<ul><li><strong>Get a script fixed.</strong> Compiles but behaves differently live, or changes after a reload? In a <a href="/audit">Pine Script Audit</a>, an AI model reads every line and writes a report on what to fix for $49, or also fixes those problems for $149. It cannot prove a script is safe.</li><li><strong>Check your own script.</strong> Paste its source into the free <a href="/repaint-checker">repaint checker</a>. It runs in your browser and flags known patterns.</li></ul>
+</div>
+<section class="tt-signup" aria-labelledby="tt-signup-h">
+<style>
+.tt-signup{margin:40px 0 8px;padding:22px 20px;border:1px solid rgba(91,141,239,.35);border-radius:12px;background:rgba(91,141,239,.06)}
+.tt-signup h2{margin:0 0 8px;font-size:1.25rem}
+.tt-signup p{margin:0 0 12px}
+.tt-signup-form{display:flex;gap:8px;flex-wrap:wrap}
+.tt-signup-form input{flex:1 1 220px;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;font:inherit}
+.tt-signup-form button{min-height:44px;padding:10px 18px;border:0;border-radius:8px;background:#2F6FED;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.tt-signup-note{font-size:.85rem;opacity:.75;margin-top:10px}
+.tt-signup a{color:#8fb0ff}
+.tt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<h2 id="tt-signup-h">Get the next teardown by email</h2>
+<p>One short email when a new teardown or free tool goes live, about twice a month. No signals, no hype. Unsubscribe in one click.</p>
+<form class="tt-signup-form" action="https://app.kit.com/forms/10025491/subscriptions" method="post">
+<label class="tt-sr" for="tt-email">Email address</label>
+<input id="tt-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+<button type="submit">Sign up free</button>
+</form>
+<p class="tt-signup-done" hidden>Almost done. Check your inbox and click the confirmation link.</p>
+<p class="tt-signup-note">Sent with Kit. Your address is used only for these emails. <a href="/privacy">Privacy</a></p>
+<script>
+(function(){var s=document.currentScript.parentNode,f=s.querySelector('form'),d=s.querySelector('.tt-signup-done');
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;
+fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'}).then(function(){f.hidden=true;d.hidden=false;var u=location.pathname+location.search+location.hash;try{history[window.navigation?'replaceState':'pushState'](history.state,'',location.pathname.replace(/\/$/,'')+'/signup');history.replaceState(history.state,'',u);}catch(e){}}).catch(function(){f.submit();});});})();
+</script>
+</section>
+<div class="article-actions"><a class="button" href="https://taughttotrade.gumroad.com/l/integrity-checklist?utm_source=site&amp;utm_medium=nextstep&amp;utm_campaign=pine-script-validator" target="_blank" rel="nofollow noopener">Before you trust its backtest: the Integrity Checklist, $19 one-off</a><a class="back" href="https://taughttotrade.com/">Back to Taught to Trade</a><p style="flex-basis:100%;margin:0;font-size:.9rem;color:var(--muted,inherit)">No TradingView account yet? <a href="https://www.tradingview.com/?aff_id=1173690" target="_blank" rel="sponsored noopener">This affiliate link</a> gives you a $15 coupon toward a paid plan, and we earn a commission if you buy one. The free plan is enough to follow this page.</p></div>
+</article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><p class="tag">The machine shop, <em>not the treasure map.</em></p></div>
+<div class="ticks" aria-hidden="true"></div>
+<div class="cols">
+<div><h3>Read</h3><ul><li><a href="/repaint-checker">Repaint checker</a></li><li><a href="/repainting">What is repainting?</a></li><li><a href="/tradingview-backtest-accuracy">Is backtesting accurate?</a></li><li><a href="https://taughttotrade.com/#explainers">All explainers</a></li></ul></div>
+<div><h3>Scripts</h3><ul><li><a href="https://www.tradingview.com/u/taughttotrade/" target="_blank" rel="noopener">On TradingView</a></li><li><a href="https://github.com/obekheet/pine-script-indicators" target="_blank" rel="noopener">Code on GitHub</a></li><li><a href="https://taughttotrade.com/#scripts">All scripts</a></li></ul></div>
+<div><h3>Shop</h3><ul><li><a href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=pine-script-validator" target="_blank" rel="nofollow noopener">Teardown Letter</a></li><li><a href="https://taughttotrade.gumroad.com/l/field-edition?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=pine-script-validator" target="_blank" rel="nofollow noopener">Free checklist</a></li><li><a href="https://taughttotrade.com/#prices">All prices</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="https://taughttotrade.com/#principles">How we work</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+</div>
+<div class="legal"><p>Educational tools only, not investment advice. Trading involves substantial risk of loss. No performance claims. You set your own alerts; nothing here sends buy/sell signals.</p><p>&copy; 2026 Taught to Trade</p></div>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0f6d58dfdf749eb83ae8e75100eb65c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
