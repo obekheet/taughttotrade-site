@@ -50,6 +50,7 @@ Every explainer is written from the indicator's published open-source Pine code.
 
 - [Does this indicator repaint? Free Pine Script repaint checker](https://taughttotrade.com/repaint-checker): Free repaint checker for TradingView Pine Script. Paste any open-source script to find lookahead, request.security, varip and plot-offset repaint risks, with the documented fix. Runs in your browser.
 - [Pine Script Audit](https://taughttotrade.com/audit): Paid audit for Pine scripts that compile but behave wrong or change after a reload. An AI model reads every line of one script and writes a report with line numbers. Optional fixed code, and a shortened excerpt from a real sample. Where it fails is stated on the page.
+- [Pine Script Fix](https://taughttotrade.com/fix): Paid fix for Pine scripts that will not compile, AI-written code that never ran, and v4/v5 to v6 conversions. One script up to 300 lines, $29, delivered within 24 hours; an AI model drafts the fix and it is compiled in TradingView's Pine Editor before delivery. Full refund if it does not compile on your chart. Where it fails is stated on the page.
 - [My Pine Script is valid. What did TradingView's validator actually check?](https://taughttotrade.com/pine-script-validator): TradingView's validate_pine_script (its MCP Pine tool) and the Pine Editor tell you a script compiles. They do not tell you it repaints, looks ahead, or fills trades that could never happen. The three layers of checking, what each one sees, and what only a chart run shows.
 
 ## Optional

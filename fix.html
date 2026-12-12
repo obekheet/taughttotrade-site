@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1526">
+<meta name="description" content="Send your broken or AI-written Pine Script and get a fixed v6 version within 24 hours. $29, and a full refund if it does not compile on your chart. Up to 300 lines.">
+<link rel="canonical" href="https://taughttotrade.com/fix">
+<meta property="og:title" content="Fix my Pine Script: a working v6 version in 24 hours">
+<meta property="og:description" content="Send your broken or AI-written Pine Script and get a fixed v6 version within 24 hours. $29, and a full refund if it does not compile on your chart. Up to 300 lines.">
+<meta property="og:url" content="https://taughttotrade.com/fix">
+<meta property="og:type" content="website">
+<title>Fix my Pine Script: a working v6 version in 24 hours, $29 | Taught to Trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#0e1526;--ink-2:#0a0f1c;--panel:#141e33;--paper:#f5f2ea;--mist:#bdc5d5;--dim:#8b95a8;--blue:#2f6fed;--blue-soft:#8fb0ff;--amber:#e8a13c;--line:rgba(245,242,234,.12);--line-strong:rgba(245,242,234,.28);--max:1180px;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-weight:300;letter-spacing:-.025em;text-wrap:balance}
+.wrap{width:100%;max-width:calc(var(--max) + 64px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:768px){.wrap{padding-left:32px;padding-right:32px}}
+.kicker,.nav a,.btn,.button,.textlink{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.kicker{color:var(--dim);margin:0 0 18px}.kicker a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line-strong)}.kicker a:hover{color:var(--paper)}
+.announce{margin:0;border-bottom:1px solid var(--line);text-align:center;font:500 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding:10px 16px}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(14,21,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{text-decoration:none;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font:400 .66rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.nav{display:flex;align-items:center;gap:22px}.nav a{text-decoration:none;color:var(--mist)}.nav a:hover{color:var(--paper)}
+@media(max-width:700px){.nav a:not(.btn):not(.nav-prices){display:none}.nav{gap:16px}}@media(max-width:520px){.brand small,.btn-long{display:none}}@media(max-width:420px){.nav .btn{padding:0 12px}}
+.btn,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid var(--line-strong);border-radius:2px;text-decoration:none;color:var(--paper);background:transparent;cursor:pointer;text-align:center}
+.btn:hover,.button:hover{border-color:var(--paper)}
+.btn.primary,.button:not(.secondary){background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover,.button:not(.secondary):hover{background:#3f7cf5}
+.textlink{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:3px;white-space:nowrap}.textlink:hover{border-color:var(--paper)}
+.ticks{height:16px;border-bottom:1px solid var(--line-strong);background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 100%) left bottom/calc(100% / 12) 14px repeat-x,repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%) left bottom/calc(100% / 60) 6px repeat-x}
+footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56px 32px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.foot-top .tag{margin:0;font-size:clamp(1.4rem,1.1rem + 1.2vw,2.2rem);font-weight:300;letter-spacing:-.02em}.foot-top .tag em{font-style:normal;color:var(--blue-soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding-block:34px}
+@media(min-width:900px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cols h3{font:500 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.cols a{text-decoration:none;color:var(--mist);font-size:.94rem}.cols a:hover{color:var(--paper)}
+.legal{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:400 .72rem/1.6 var(--mono);color:var(--dim)}.legal p{margin:0;max-width:80ch}
+@media(max-width:640px){.hide-sm{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style>
+<style>
+.article-page{padding-block:clamp(56px,8vw,104px)}
+.article{width:100%;max-width:calc(720px + 2 * 16px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.article h1{font-size:clamp(2.4rem,1.7rem + 3vw,4.2rem);line-height:1.04;margin:0 0 34px}
+.article h2{font-size:clamp(1.5rem,1.25rem + 1vw,2.1rem);line-height:1.15;margin:64px 0 18px;padding-top:22px;border-top:1px solid var(--line)}
+.article h3{font-size:1.3rem;margin:36px 0 12px}
+.article p,.article li{color:var(--mist);font-size:1.03rem;line-height:1.8}
+.article p{margin:0 0 22px}.article strong{color:var(--paper);font-weight:600}
+.article a{color:var(--blue-soft)}
+.article ul,.article ol{margin:0 0 28px;padding-left:1.3rem}.article li{margin:0 0 10px;padding-left:4px}
+.article pre{margin:24px 0 30px;padding:18px 20px;overflow-x:auto;border:1px solid var(--line);background:var(--panel);color:var(--paper);font:400 .9rem/1.7 var(--mono);white-space:pre-wrap}
+.article code{font-family:var(--mono);font-size:.92em}
+.article .table-wrap{overflow-x:auto;margin:24px 0 30px}
+.article table{width:100%;border-collapse:collapse;font-size:.94rem}
+.article th,.article td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mist)}
+.article thead th{font:500 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom-color:var(--line-strong)}
+.article .disclaimer{margin-top:46px;color:var(--dim);font-size:.88rem}
+.article-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:34px}
+.article-actions .back{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:3px}
+.article-actions .back:hover{border-color:var(--paper)}
+@media(max-width:520px){.article h2{margin-top:52px}.article-actions .button{width:100%}}
+</style>
+<style>
+.article .also-explained{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}
+.article .also-explained a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.article .also-explained a:hover{color:#8bb0ff}
+</style>
+</head>
+<body>
+<p class="announce"><span class="hide-sm">Free: </span>indicator teardowns, a repaint checker and open-source scripts.<span class="hide-sm"> No buy/sell signals, ever.</span></p>
+<header class="topbar"><div class="wrap"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="https://taughttotrade.com/#explainers">Explainers</a><a href="https://taughttotrade.com/#scripts">Scripts</a><a class="nav-prices" href="https://taughttotrade.com/#prices">Prices</a><a class="btn primary" href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=header&amp;utm_campaign=fix" target="_blank" rel="nofollow noopener">Subscribe<span class="btn-long"> $19/mo</span></a></nav></div></header>
+<main id="top" class="article-page"><article class="article">
+<p class="kicker"><a href="https://taughttotrade.com/#prices">Prices</a> / Pine Script Fix</p>
+<h1>Your Pine Script won't compile. Send it, get a working v6 version back.</h1>
+<p>Send your broken or AI-written Pine Script. Get a fixed v6 version within 24 hours. <strong>$29, and if it doesn't compile on your chart, full refund.</strong></p>
+<p>One script, up to 300 lines. An AI model drafts the fix, then the fixed code is compiled in TradingView's Pine Editor and loaded on a chart before it is sent to you. You get the code back with a short note that lists every line that changed and why.</p>
+<div class="article-actions"><a class="button" href="https://taughttotrade.gumroad.com/l/pine-fix-29?utm_source=site&amp;utm_medium=fix-page&amp;utm_campaign=fix" target="_blank" rel="nofollow noopener">Fix my script - $29</a></div>
+<h2>What I fix</h2>
+<ul>
+<li><strong>Compile errors.</strong> The red text in the Pine Editor: undeclared identifiers, mismatched types, wrong argument names, a missing <code>//@version</code> line, indentation the compiler rejects.</li>
+<li><strong>AI-written code that never ran.</strong> Chatbots mix Pine versions and invent functions that do not exist. The fix replaces them with the real v6 calls and keeps the logic you asked for.</li>
+<li><strong>v4 or v5 to v6.</strong> <code>study()</code> to <code>indicator()</code>, <code>security()</code> to <code>request.security()</code>, removed parameters such as <code>transp</code> and <code>when</code>, and v6 changes to how <code>na</code> and true/false values are handled.</li>
+<li><strong>Runtime errors.</strong> A script that compiles and then stops on the chart: array index out of range, loops that take too long, "max bars back" errors.</li>
+<li><strong>Alerts that will not set up.</strong> Missing or broken <code>alertcondition()</code> calls, so the alert you meant to create shows up in the alert menu.</li>
+</ul>
+<p>The fix changes only what is needed to make your script compile and run as written. It does not swap your idea for a different one.</p>
+<h2>How it works</h2>
+<ol>
+<li><strong>Send your code and what goes wrong.</strong> At checkout, paste a link to your source (a secret gist works: gist.github.com, paste the code, "Create secret gist"), copy the error text or describe what happens, and tick the box to confirm you are allowed to share the code.</li>
+<li><strong>An AI model drafts the fix, then it is compiled and checked.</strong> The draft is compiled in TradingView's Pine Editor and loaded on a chart to confirm it runs and draws. If it does not compile, it goes back for another pass before you see it.</li>
+<li><strong>You get the fixed code and a what-changed note.</strong> Within 24 hours of ordering: the full v6 source, plus a short note listing each change by line number. Paste it into your Pine Editor and add it to your chart.</li>
+</ol>
+<h2>What you pay</h2>
+<div class="table-wrap"><table><thead><tr><th>Job</th><th>Price</th><th>Turnaround</th></tr></thead><tbody>
+<tr><td>Fix or v6 conversion, up to 300 lines</td><td>$29</td><td>24 hours</td></tr>
+<tr><td>Bigger script or a new build</td><td>$99 to $149, quoted first</td><td>Agreed with the quote</td></tr>
+</tbody></table></div>
+<p><strong>One price, nothing recurring.</strong> No subscription and no second product offered at delivery. For a script over 300 lines, order the $29 fix and say so in the notes: you get a quote before any work starts, and if you decline it, the $29 is refunded.</p>
+<p><strong>Already on Fiverr?</strong> The same kind of fix is also sold <a href="/fiverr-fix">on Fiverr</a>, starting at $20, if you would rather check out there.</p>
+<h2>Who this is not for</h2>
+<ul>
+<li><strong>Protected, invite-only or closed-source scripts.</strong> Only code you wrote or are allowed to share. Anything else is refunded, untouched.</li>
+<li><strong>Anyone after a strategy that makes money.</strong> A fix makes a script compile and run. It says nothing about whether to trade it.</li>
+<li><strong>Scripts that compile but repaint or behave differently live.</strong> That is a different job: the <a href="/audit">Pine Script Audit</a> ($49, or $149 with fixed code) reads every line for those problems.</li>
+<li><strong>Code you cannot paste into the Pine Editor yourself.</strong> You get source code back, not an installed script.</li>
+</ul>
+<h2>Where this fails</h2>
+<ul>
+<li>Compiling is not the same as being right. A fixed script runs as written. If the logic was wrong before, it is still wrong after.</li>
+<li>The fix does not look for repainting, lookahead or backtest bias. A script can compile cleanly and still change after a reload. The free <a href="/repaint-checker">repaint checker</a> and the <a href="/audit">audit</a> cover that.</li>
+<li>Moving to v6 can change values. v6 treats <code>na</code> and true/false values differently from v4 and v5, so a converted line can plot differently. The what-changed note flags each line where that can happen; compare old and new on your chart.</li>
+<li>The fix is drafted by an AI model. It is compiled and loaded on a chart, but on one symbol and one timeframe. It can still miss an error that only shows on other data.</li>
+<li>It cannot see closed-source libraries, your chart settings, your data feed or your broker.</li>
+<li>It covers the code at the link you send. A later edit is not covered.</li>
+<li>It does not test whether a script makes money, and it gives no trade advice.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Is this financial advice?</h3>
+<p>No. This is code work only. Nothing in the fix or the note is a recommendation to buy or sell anything, and we give no view on whether the script makes money.</p>
+<h3>Who writes the fix?</h3>
+<p>An AI model, Claude, drafts it. The draft is then compiled in TradingView's Pine Editor and loaded on a chart before delivery. No person rewrites your code line by line, and your code is sent to that model to do the work. Your code stays out of our public repositories.</p>
+<h3>What if it doesn't compile on my chart?</h3>
+<p>Reply to the delivery with the error, and you get a full refund. The same applies if your script turns out to be out of scope: protected, invite-only, closed-source, or over 300 lines with a quote you decline.</p>
+<h3>Can you add a feature or build something new?</h3>
+<p>That is the quoted tier, $99 to $149, depending on size. The price is agreed before any work starts.</p>
+<div class="article-actions"><a class="button" href="https://taughttotrade.gumroad.com/l/pine-fix-29?utm_source=site&amp;utm_medium=fix-page&amp;utm_campaign=fix" target="_blank" rel="nofollow noopener">Fix my script - $29</a><a class="back" href="https://taughttotrade.com/#prices">All prices</a></div>
+<p class="disclaimer"><em>Educational content only. Not financial advice. Nothing here is a recommendation to buy or sell anything.</em></p>
+</article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><p class="tag">The machine shop, <em>not the treasure map.</em></p></div>
+<div class="ticks" aria-hidden="true"></div>
+<div class="cols">
+<div><h3>Read</h3><ul><li><a href="/repaint-checker">Repaint checker</a></li><li><a href="/repainting">What is repainting?</a></li><li><a href="/tradingview-backtest-accuracy">Is backtesting accurate?</a></li><li><a href="https://taughttotrade.com/#explainers">All explainers</a></li></ul></div>
+<div><h3>Scripts</h3><ul><li><a href="https://www.tradingview.com/u/taughttotrade/" target="_blank" rel="noopener">On TradingView</a></li><li><a href="https://github.com/obekheet/pine-script-indicators" target="_blank" rel="noopener">Code on GitHub</a></li><li><a href="https://taughttotrade.com/#scripts">All scripts</a></li></ul></div>
+<div><h3>Shop</h3><ul><li><a href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=fix" target="_blank" rel="nofollow noopener">Teardown Letter</a></li><li><a href="https://taughttotrade.gumroad.com/l/field-edition?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=fix" target="_blank" rel="nofollow noopener">Free checklist</a></li><li><a href="https://taughttotrade.com/#prices">All prices</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="https://taughttotrade.com/#principles">How we work</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+</div>
+<div class="legal"><p>Educational tools only, not investment advice. Trading involves substantial risk of loss. No performance claims. You set your own alerts; nothing here sends buy/sell signals.</p><p>&copy; 2026 Taught to Trade</p></div>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0f6d58dfdf749eb83ae8e75100eb65c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
