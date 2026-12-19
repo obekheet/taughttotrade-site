@@ -40,6 +40,7 @@ Every explainer is written from the indicator's published open-source Pine code.
 - [TonyUX EMA Scalper by tux explained from the source: what the Buy and Sell arrows test, what the two extra lines do, and where it fails](https://taughttotrade.com/tonyux-ema-scalper): How TonyUX EMA Scalper - Buy / Sell by tux works, from its published source: a 20-bar EMA, arrows when the close crosses it, two 8-bar lines that no rule uses, and where it fails.
 - [MACD 4C by vkno422 explained from the source: what the four colours mean, why it is not the usual MACD histogram, and where it fails](https://taughttotrade.com/macd-4c-vkno422): How MACD 4C (4 colour MACD) by vkno422 works, from its published source: columns of the MACD line, four colours from two tests, no signal line, and where it fails.
 - [Optimized Trend Tracker (OTT) by KivancOzbilgic explained from the source: the VAR average, the 2-bar shift, and where it fails](https://taughttotrade.com/optimized-trend-tracker-kivancozbilgic): How OTT by KivancOzbilgic and Anil Ozeksi works, from its published source: a VAR average with a fixed 9-bar window, a percent stop, a line drawn two bars late, and where it fails.
+- [Weis Wave Volume [LazyBear] explained from the source: how a wave is counted, the live-bar flicker, and where it fails](https://taughttotrade.com/weis-wave-volume-lazybear): How Weis Wave Volume by LazyBear works, from its published source: a wave turns on a 2-bar close test with no price size, volume adds up per wave, and where it fails.
 
 ## Guides
 
