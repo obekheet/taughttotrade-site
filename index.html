@@ -212,7 +212,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://taughttotrade.com/#org","name":"Taught to Trade","alternateName":"taughttotrade","url":"https://taughttotrade.com/","description":"Teardowns of popular TradingView indicators: what they actually compute and where they fail. Free open-source Pine Script tools. Education only, no signals.","sameAs":["https://www.tradingview.com/u/taughttotrade/","https://taughttotrade.gumroad.com/"]},{"@type":"WebSite","@id":"https://taughttotrade.com/#site","name":"Taught to Trade","alternateName":"taughttotrade.com","url":"https://taughttotrade.com/","publisher":{"@id":"https://taughttotrade.com/#org"}}]}</script></head>
 <body>
-<p class="announce"><span class="hide-sm">Free: </span><span data-count="explainers">63</span> indicator teardowns, a repaint checker and <span data-count="scripts">13</span> open-source scripts.<span class="hide-sm"> No buy/sell signals, ever.</span></p>
+<p class="announce"><span class="hide-sm">Free: </span><span data-count="explainers">64</span> indicator teardowns, a repaint checker and <span data-count="scripts">13</span> open-source scripts.<span class="hide-sm"> No buy/sell signals, ever.</span></p>
 <header class="topbar">
 <div class="wrap">
 <a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a>
@@ -256,7 +256,7 @@ buy = crossover(<mark>ema(price, 1)</mark>, stop)</code></pre>
 <div class="wrap">
 <div class="ticks" aria-hidden="true"></div>
 <dl class="ledger">
-<div><dt>Free teardowns</dt><dd data-count="explainers">63</dd></div>
+<div><dt>Free teardowns</dt><dd data-count="explainers">64</dd></div>
 <div><dt>Open-source scripts</dt><dd data-count="scripts">13</dd></div>
 <div><dt>Buy/sell signals</dt><dd>0</dd></div>
 <div><dt>Teardown Letter</dt><dd>$19<small>/month</small></dd></div>
@@ -380,6 +380,7 @@ buy = crossover(<mark>ema(price, 1)</mark>, stop)</code></pre>
 <li><a class="row-link" href="/pine-script-validator"><span class="row-name">My Pine Script is valid. What did the validator actually check?</span><span class="row-desc">TradingView&#x27;s validate_pine_script (its MCP Pine tool) and the Pine Editor tell you a script compiles. They do not tell you it repaints, looks ahead, or fills trades that could never happen. The three layers of checking, what each one sees, and what only a chart run shows.</span><span class="row-tag">Guide</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li><a class="row-link" href="/optimized-trend-tracker-kivancozbilgic"><span class="row-name">Optimized Trend Tracker (OTT) by KivancOzbilgic, explained from the source</span><span class="row-desc">How OTT by KivancOzbilgic and Anil Ozeksi works, from its published source: a VAR average with a fixed 9-bar window, a percent stop, a line drawn two bars late, and where it fails.</span><span class="row-tag">Trend</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li><a class="row-link" href="/weis-wave-volume-lazybear"><span class="row-name">Weis Wave Volume [LazyBear], explained from the source</span><span class="row-desc">How Weis Wave Volume by LazyBear works, from its published source: a wave turns on a 2-bar close test with no price size, volume adds up per wave, and where it fails.</span><span class="row-tag">Volume</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
+<li><a class="row-link" href="/cm-parabolic-sar-chrismoody"><span class="row-name">CM_Parabolic SAR [ChrisMoody], explained from the source</span><span class="row-desc">How CM_Parabolic SAR by ChrisMoody works, from its published source: one built-in SAR drawn twice in two colours, whole-number settings, wick flips, and where it fails.</span><span class="row-tag">Trend</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 </ol>
 </div>
 </section>
