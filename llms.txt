@@ -42,6 +42,7 @@ Every explainer is written from the indicator's published open-source Pine code.
 - [Optimized Trend Tracker (OTT) by KivancOzbilgic explained from the source: the VAR average, the 2-bar shift, and where it fails](https://taughttotrade.com/optimized-trend-tracker-kivancozbilgic): How OTT by KivancOzbilgic and Anil Ozeksi works, from its published source: a VAR average with a fixed 9-bar window, a percent stop, a line drawn two bars late, and where it fails.
 - [Weis Wave Volume [LazyBear] explained from the source: how a wave is counted, the live-bar flicker, and where it fails](https://taughttotrade.com/weis-wave-volume-lazybear): How Weis Wave Volume by LazyBear works, from its published source: a wave turns on a 2-bar close test with no price size, volume adds up per wave, and where it fails.
 - [CM_Parabolic SAR [ChrisMoody] explained from the source: what the colours mean, the wick flips, and where it fails](https://taughttotrade.com/cm-parabolic-sar-chrismoody): How CM_Parabolic SAR by ChrisMoody works, from its published source: one built-in SAR drawn twice in two colours, whole-number settings, wick flips, and where it fails.
+- [OBV Oscillator [LazyBear] explained from the source: what the line really sums, why it crosses zero so often, and where it fails](https://taughttotrade.com/obv-oscillator-lazybear): How the On Balance Volume Oscillator by LazyBear works, from its published source: OBV minus its 20-bar EMA, which is a decaying sum of recent up and down volume, and where it fails.
 
 ## Guides
 
