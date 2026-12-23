@@ -44,6 +44,7 @@ Every explainer is written from the indicator's published open-source Pine code.
 - [CM_Parabolic SAR [ChrisMoody] explained from the source: what the colours mean, the wick flips, and where it fails](https://taughttotrade.com/cm-parabolic-sar-chrismoody): How CM_Parabolic SAR by ChrisMoody works, from its published source: one built-in SAR drawn twice in two colours, whole-number settings, wick flips, and where it fails.
 - [OBV Oscillator [LazyBear] explained from the source: what the line really sums, why it crosses zero so often, and where it fails](https://taughttotrade.com/obv-oscillator-lazybear): How the On Balance Volume Oscillator by LazyBear works, from its published source: OBV minus its 20-bar EMA, which is a decaying sum of recent up and down volume, and where it fails.
 - [CM Sling Shot System [ChrisMoody] explained from the source: the two EMAs, the yellow and aqua bars, the arrows that vanish, and where it fails](https://taughttotrade.com/cm-sling-shot-system-chrismoody): How CM Sling Shot System by ChrisMoody works, from its published source: a 38 and 62 EMA trend filter, pullback and re-entry bars, live-bar arrows that disappear, and where it fails.
+- [Coral Trend Indicator [LazyBear] explained from the source: it is Tillson's T3, 9 bars of lag, and where it fails](https://taughttotrade.com/coral-trend-indicator-lazybear): How the Coral Trend Indicator by LazyBear works, from its published code: six chained EMAs combined into Tillson's T3, 9 bars of lag, about 5 colour flips per 100 bars, and where it fails.
 
 ## Guides
 
