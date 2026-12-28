@@ -212,7 +212,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://taughttotrade.com/#org","name":"Taught to Trade","alternateName":"taughttotrade","url":"https://taughttotrade.com/","description":"Teardowns of popular TradingView indicators: what they actually compute and where they fail. Free open-source Pine Script tools. Education only, no signals.","sameAs":["https://www.tradingview.com/u/taughttotrade/","https://taughttotrade.gumroad.com/"]},{"@type":"WebSite","@id":"https://taughttotrade.com/#site","name":"Taught to Trade","alternateName":"taughttotrade.com","url":"https://taughttotrade.com/","publisher":{"@id":"https://taughttotrade.com/#org"}}]}</script></head>
 <body>
-<p class="announce"><span class="hide-sm">Free: </span><span data-count="explainers">73</span> indicator teardowns, a repaint checker and <span data-count="scripts">14</span> open-source scripts.<span class="hide-sm"> No buy/sell signals, ever.</span></p>
+<p class="announce"><span class="hide-sm">Free: </span><span data-count="explainers">74</span> indicator teardowns, a repaint checker and <span data-count="scripts">14</span> open-source scripts.<span class="hide-sm"> No buy/sell signals, ever.</span></p>
 <header class="topbar">
 <div class="wrap">
 <a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a>
@@ -256,7 +256,7 @@ buy = crossover(<mark>ema(price, 1)</mark>, stop)</code></pre>
 <div class="wrap">
 <div class="ticks" aria-hidden="true"></div>
 <dl class="ledger">
-<div><dt>Free teardowns</dt><dd data-count="explainers">73</dd></div>
+<div><dt>Free teardowns</dt><dd data-count="explainers">74</dd></div>
 <div><dt>Open-source scripts</dt><dd data-count="scripts">14</dd></div>
 <div><dt>Buy/sell signals</dt><dd>0</dd></div>
 <div><dt>Teardown Letter</dt><dd>$19<small>/month</small></dd></div>
@@ -390,6 +390,7 @@ buy = crossover(<mark>ema(price, 1)</mark>, stop)</code></pre>
 <li><a class="row-link" href="/ema-wave-indicator-lazybear"><span class="row-name">EMA Wave Indicator [LazyBear], explained from the source</span><span class="row-desc">How the EMA Wave Indicator by LazyBear works, from its published code: three histograms of price minus a 5, 25 and 50 EMA, why its spike and exhaustion flags fire mostly when the shorter wave is near zero, and how late each wave turns.</span><span class="row-tag">LazyBear</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li><a class="row-link" href="/rsi-bands-lazybear"><span class="row-name">RSI Bands [LazyBear], explained from the source</span><span class="row-desc">How RSI Bands by LazyBear works, from its published code: each band is the next close that would put RSI at 70 or 30, so a close beyond it is exactly RSI crossing the level. Why the gray midline is not the RSI 50 price, and how much the live bar moves.</span><span class="row-tag">LazyBear</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li><a class="row-link" href="/colored-volume-bars-lazybear"><span class="row-name">Colored Volume Bars [LazyBear], explained from the source</span><span class="row-desc">How Colored Volume Bars by LazyBear colours volume, from its published code: each bar is compared with one bar 10 bars back, not the previous bar. What each colour means, why a volume spike recolours the bar 10 later, and why the live bar starts blue or orange.</span><span class="row-tag">LazyBear</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
+<li><a class="row-link" href="/ak-macd-bb-indicator-algokid"><span class="row-name">AK MACD BB Indicator (Algokid), explained from the source</span><span class="row-desc">How the AK MACD BB indicator by Algokid works, from its published code: Bollinger Bands at 1 deviation drawn around MACD, why 71% of bars get coloured, why a red dot can mean two things, and the Signal Length input that does nothing.</span><span class="row-tag">Algokid</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 </ol>
 </div>
 </section>
