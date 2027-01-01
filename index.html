@@ -168,6 +168,7 @@ p{margin:0}
 @media(min-width:900px){.band .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
 .band h2{font-size:var(--h2)}
 .band .intro{margin-top:22px;color:var(--mist);max-width:44ch}
+.fails-box{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px}.fails-box h3{font-size:1.1rem}.fails-box ul{margin:12px 0 0;padding-left:1.2em;color:var(--mist);display:grid;gap:8px;max-width:80ch}
 .terms{margin:0;border-top:1px solid var(--line-strong)}
 .terms div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
 .terms dt{font:500 .72rem/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
@@ -344,6 +345,7 @@ RSI = 100 - 100 / (1 + RS)</pre>Two details matter more than the formula itself.
 <div><dt>Billing</dt><dd>Through Gumroad. The Letter cancels any time from your receipt email.</dd></div>
 <div><dt>Advice</dt><dd>Education only. Nothing here is investment advice or a recommendation to trade.</dd></div>
 </dl>
+<div class="fails-box"><h3>Where this fails</h3><ul><li>The $29 fix covers getting your script to compile and run as you describe it. It does not judge or improve the strategy's logic.</li><li>The audit reads only the code it can see. Protected, invite-only or closed-source code is out of scope.</li><li>The teardowns explain what code does. They make no performance calls, and a clear explanation is not evidence that an indicator works.</li><li>The rotation study and heatmap describe past and current data. They do not predict the next move.</li></ul></div>
 </div>
 </section>
 
@@ -365,7 +367,7 @@ RSI = 100 - 100 / (1 + RS)</pre>Two details matter more than the formula itself.
 /* M-140 (2027-01-01): a click on a paid link records the virtual page /home/go-<name> in Cloudflare Web Analytics, then
    restores the real URL. Same trick as the checker's /ran (PROGRESS "Counts:"); with the Navigation API the replaceState
    back records one extra view of "/", so subtract one "/" per go- row when reading homepage visits. */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-go]');if(!a||!window.history||!history.pushState||a.dataset.counted)return;a.dataset.counted='1';var here=location.pathname+location.search+location.hash;try{history[window.navigation?'replaceState':'pushState'](history.state,'','/home/go-'+a.dataset.go);}catch(x){}finally{try{history.replaceState(history.state,'',here);}catch(x){}}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-go]');if(!a||!window.navigation||!window.history||!history.replaceState||a.dataset.counted)return;a.dataset.counted='1';var here=location.pathname+location.search+location.hash;try{history.replaceState(history.state,'','/home/go-'+a.dataset.go);}catch(x){}finally{try{history.replaceState(history.state,'',here);}catch(x){}}},true);
 </script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0f6d58dfdf749eb83ae8e75100eb65c"}'></script>

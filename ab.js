@@ -6,7 +6,10 @@
      /ab/t1/<arm>/exposed         once per visitor, after the beacon has loaded
      /ab/t1/<arm>/click-<offer>   first click per offer per page load: fix, audit, fiverr, letter, gumroad, prices, signup
      /<page>/signup               Kit form submit (restores the per-page signup count the 12-31 redesign dropped)
-   On browsers with the Navigation API each count also records one extra view of the real page: subtract it. */
+   Only browsers with the Navigation API (window.navigation) are counted: there replaceState reaches the beacon and
+   leaves no history entry. Without it the count would need pushState, which left a duplicate Back entry (review fix
+   2027-01-01), so those visitors see their arm but are never counted; the gate applies to both arms alike.
+   Each count also records one extra view of the real page: subtract it. */
 (function () {
   var KEY = 'ttt_ab_teardown_1', XKEY = 'ttt_ab_teardown_1_x', arm = null, stored = true;
   try {
@@ -19,9 +22,9 @@
   if (!stored) return; // no storage: arm shown, nothing counted (it would count one visitor many times)
 
   function hit(paths) {
-    if (!window.history || !history.pushState || !window.__cfBeacon) return false;
+    if (!window.navigation || !window.history || !history.replaceState || !window.__cfBeacon) return false;
     var here = location.pathname + location.search + location.hash;
-    try { for (var i = 0; i < paths.length; i++) history[window.navigation ? 'replaceState' : 'pushState'](history.state, '', paths[i]); }
+    try { for (var i = 0; i < paths.length; i++) history.replaceState(history.state, '', paths[i]); }
     catch (e) {} finally { try { history.replaceState(history.state, '', here); } catch (e) {} }
     return true;
   }
@@ -64,6 +67,7 @@
   // Exposure: once per visitor. The beacon hooks history only after it loads, so wait for it (up to ~15 s).
   var tries = 0;
   function expose() {
+    if (!window.navigation) return; // not countable on this browser (see top)
     try { if (localStorage.getItem(XKEY) === '1') return; } catch (e) { return; }
     if (!window.__cfBeacon) { if (++tries < 60) setTimeout(expose, 250); return; }
     setTimeout(function () { if (hit([base + 'exposed'])) { try { localStorage.setItem(XKEY, '1'); } catch (e) {} } }, 400);
