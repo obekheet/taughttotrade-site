@@ -203,7 +203,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .announce{padding-left:16px;padding-right:16px}
 @media(max-width:640px){.hide-sm{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media(max-width:700px){.hero .wrap>*{min-width:0}.hero .actions .btn{max-width:100%;white-space:normal;padding:10px 14px}.hero .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:880px){.nav a[href="/#rotation"]{display:none}}
+@media(max-width:700px){.hero .wrap>*{min-width:0}.hero .actions .btn{max-width:100%;white-space:normal;padding:10px 14px}.hero .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:880px){.nav a[href="/market-rotation"]{display:none}}
 
 .announce{font:400 15px/1.45 var(--sans);letter-spacing:0;text-transform:none;background:#121f38;color:var(--mist);text-wrap:balance}
 .announce strong{color:#fff;margin-right:6px}
@@ -253,7 +253,7 @@ details p,section p{margin:10px 0}#market{height:550px;margin:18px 0 44px}#empty
 <link rel="stylesheet" href="/research.css"></head><body><header class="topbar">
 <div class="wrap">
 <a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a>
-<nav class="nav" aria-label="Primary"><a href="/#rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav>
+<nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav>
 </div>
 </header>
 <main class="wrap desk" id="top"><p class="eyebrow">Indicator lab · Synthetic prices</p>
@@ -267,7 +267,7 @@ details p,section p{margin:10px 0}#market{height:550px;margin:18px 0 44px}#empty
 <p>The SSL example uses simple averages of highs and lows. The state persists between them. The range example moves a line only when the close exceeds a fixed distance from it. These examples isolate individual rules. They omit the smoothing, alert logic and extra settings of the full scripts.</p>
 <div class="route"><a href="/pivot-points-high-low">Pivot logic</a><a href="/support-resistance-channels-lonesometheblue">Resistance channels</a><a href="/ssl-hybrid">SSL Hybrid</a><a href="/twin-range-filter">Twin Range Filter</a></div>
 <script src="/replay.js"></script>
-<div class="route"><a href="/repaint-checker">Check Pine code free</a><a href="/fix">Fix a compilation error · $29</a><a href="/audit">Request a code audit · from $49</a><a href="/#letter">Sample the $19/month letter</a></div><div id="updates"><h2 id="tt-signup-h">Get the next free teardown</h2><p class="sub">Learn to spot signals that arrive late or disappear when a chart refreshes. We’ll email you when we publish a new breakdown or free tool, about twice a month.</p>
+<div class="fails-box" id="where-it-fails"><p><strong>Where this fails.</strong> The replay runs on synthetic prices and simplified versions of each rule, without the smoothing, alert logic and extra settings of the full scripts. It shows when a rule can first know something; it does not show whether acting on it would have made or lost money. Read the real script's code, or paste it into the repaint checker, before relying on it.</p></div><div class="route"><a href="/repaint-checker">Check Pine code free</a><a href="/fix">Fix a compilation error · $29</a><a href="/audit">Request a code audit · from $49</a><a href="/#letter">Sample the $19/month letter</a></div><div id="updates"><h2 id="tt-signup-h">Get the next free teardown</h2><p class="sub">Learn to spot signals that arrive late or disappear when a chart refreshes. We’ll email you when we publish a new breakdown or free tool, about twice a month.</p>
 <form class="tt-signup-form" action="https://app.kit.com/forms/10025491/subscriptions" method="post">
 <label class="tt-sr" for="tt-email">Email address</label>
 <input id="tt-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">

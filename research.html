@@ -203,7 +203,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .announce{padding-left:16px;padding-right:16px}
 @media(max-width:640px){.hide-sm{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media(max-width:700px){.hero .wrap>*{min-width:0}.hero .actions .btn{max-width:100%;white-space:normal;padding:10px 14px}.hero .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:880px){.nav a[href="/#rotation"]{display:none}}
+@media(max-width:700px){.hero .wrap>*{min-width:0}.hero .actions .btn{max-width:100%;white-space:normal;padding:10px 14px}.hero .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:880px){.nav a[href="/market-rotation"]{display:none}}
 
 .announce{font:400 15px/1.45 var(--sans);letter-spacing:0;text-transform:none;background:#121f38;color:var(--mist);text-wrap:balance}
 .announce strong{color:#fff;margin-right:6px}
@@ -253,7 +253,7 @@ details p,section p{margin:10px 0}#market{height:550px;margin:18px 0 44px}#empty
 <link rel="stylesheet" href="/research.css"></head><body><header class="topbar">
 <div class="wrap">
 <a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a>
-<nav class="nav" aria-label="Primary"><a href="/#rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav>
+<nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav>
 </div>
 </header>
 <main class="wrap desk" id="top"><p class="eyebrow">Research workspace · Runs in your browser</p>
@@ -276,7 +276,7 @@ details p,section p{margin:10px 0}#market{height:550px;margin:18px 0 44px}#empty
 <p>Each event ends a run of at least the specified length. Returns run from that close to a later close, using only outcomes completed by the selected date. The baseline uses every available starting close. Events can overlap. Small samples, missing dates and today's constituents can distort comparisons.</p>
 <h3>Seasonality by calendar month</h3><div id="months" class="scroll"></div><p>Returns use consecutive month-end closes for the scenario asset. The final, potentially incomplete month is excluded. Missing sessions inside a file cannot be detected reliably.</p>
 <script src="/workbench.js"></script>
-<div class="route"><a href="/repaint-checker">Check Pine code free</a><a href="/fix">Fix a compilation error · $29</a><a href="/audit">Request a code audit · from $49</a><a href="/#letter">Sample the $19/month letter</a></div><div id="updates"><h2 id="tt-signup-h">Get the next free teardown</h2><p class="sub">Learn to spot signals that arrive late or disappear when a chart refreshes. We’ll email you when we publish a new breakdown or free tool, about twice a month.</p>
+<div class="fails-box" id="where-it-fails"><p><strong>Where this fails.</strong> Every result depends on the file you load: unadjusted prices, missing sessions or today's constituent list (survivorship bias) change the rankings. The scenario finder shows its sample size and an all-dates baseline, but events overlap and samples are small, so a past pattern does not predict the next one. A correlation measured on calm days says little about a selloff.</p></div><div class="route"><a href="/repaint-checker">Check Pine code free</a><a href="/fix">Fix a compilation error · $29</a><a href="/audit">Request a code audit · from $49</a><a href="/#letter">Sample the $19/month letter</a></div><div id="updates"><h2 id="tt-signup-h">Get the next free teardown</h2><p class="sub">Learn to spot signals that arrive late or disappear when a chart refreshes. We’ll email you when we publish a new breakdown or free tool, about twice a month.</p>
 <form class="tt-signup-form" action="https://app.kit.com/forms/10025491/subscriptions" method="post">
 <label class="tt-sr" for="tt-email">Email address</label>
 <input id="tt-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">

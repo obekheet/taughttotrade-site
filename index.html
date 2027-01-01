@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E1526">
 <meta name="google-site-verification" content="J0xi5-3gTTZMmoG9m20q09_LqHWoWn-GfsUZaxWgMqM" />
-<meta name="description" content="Compare sectors with SPY, check TradingView indicators for repainting and see where popular trading rules fail. Get new tools and teardowns by email for free.">
+<meta name="description" content="What popular TradingView indicators actually compute, line by line, and where they fail. Pine Script fix $29, audit from $49, free teardowns and open-source tools. Education only, no signals.">
 <meta property="og:title" content="Taught to Trade">
-<meta property="og:description" content="Compare sectors with SPY, check TradingView indicators for repainting and see where popular trading rules fail. Get new tools and teardowns by email for free.">
+<meta property="og:description" content="What popular TradingView indicators actually compute, line by line, and where they fail. Pine Script fix $29, audit from $49, free teardowns and open-source tools. Education only, no signals.">
 <meta property="og:url" content="https://taughttotrade.com/">
 <link rel="canonical" href="https://taughttotrade.com/">
-<title>Taught to Trade | Sector rotation, TradingView tools and indicator teardowns</title>
+<title>Taught to Trade | TradingView indicator teardowns, Pine Script fixes and audits</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -209,7 +209,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .announce{padding-left:16px;padding-right:16px}
 @media(max-width:640px){.hide-sm{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media(max-width:700px){.hero .wrap>*{min-width:0}.hero .actions .btn{max-width:100%;white-space:normal;padding:10px 14px}.hero .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:880px){.nav a[href="/#rotation"]{display:none}}
+@media(max-width:700px){.hero .wrap>*{min-width:0}.hero .actions .btn{max-width:100%;white-space:normal;padding:10px 14px}.hero .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:880px){.nav a[href="/market-rotation"]{display:none}}
 
 .announce{font:400 15px/1.45 var(--sans);letter-spacing:0;text-transform:none;background:#121f38;color:var(--mist);text-wrap:balance}
 .announce strong{color:#fff;margin-right:6px}
@@ -237,7 +237,29 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .letters .btn{font-size:14px;letter-spacing:0;text-transform:none}
 #letter{scroll-margin-top:85px}
 @media(max-width:930px){.start{grid-template-columns:1fr;gap:24px;padding-block:28px}.start h1{max-width:21ch}.start .left{display:contents}.start .copy{order:0}.start .chart{order:1}#updates{order:2;margin-top:0}.start .lead{margin:14px 0 16px}#market{height:460px!important}}
-@media(max-width:500px){.start .actions .btn{padding-inline:9px;font-size:14px}.start .actions{gap:6px}.start .kicker{font-size:13px}.announce strong{display:block}.nav .btn-long{display:inline}.nav .nav-prices{display:none}.announce{font-size:14px}#updates button{padding-inline:12px}.lab .kicker{font-size:13px}}
+@media(max-width:500px){.start .actions .btn{padding-inline:9px;font-size:14px}.start .actions{gap:6px}.start .kicker{font-size:13px}.announce strong{display:block}.nav .btn-long{display:inline}.announce{font-size:14px}#updates button{padding-inline:12px}.lab .kicker{font-size:13px}}
+
+/* 2027-01-01 Pine-first hero (M-140): what it is, what it costs and where to pay inside one 390px screen */
+.home-hero{padding-block:40px 30px}
+.home-hero .kicker{font-size:13px;color:var(--blue-soft);margin:0 0 12px}
+.home-hero h1{font-size:clamp(38px,4.8vw,68px);letter-spacing:-.045em;max-width:16ch}
+.price-line{margin-top:16px;font:500 15px/1.5 var(--mono);color:var(--paper)}
+.price-line a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.price-line a:hover{border-color:var(--paper)}
+.price-line .sep{color:var(--dim);margin:0 8px}
+.home-hero .lead{margin-top:14px;font-size:clamp(16px,1.4vw,20px);max-width:62ch}
+.home-hero .actions{margin-top:20px;gap:10px}
+.home-hero .actions .btn{font-size:14px;letter-spacing:0;text-transform:none;padding-inline:16px}
+.home-hero .micro{margin-top:14px;text-transform:none;letter-spacing:0;font-size:13px}
+.home-hero .micro a{color:var(--mist)}
+.tool-row{border-top:1px solid var(--line);padding-block:22px 8px}
+.tool-row .kicker{margin-bottom:10px;color:var(--blue-soft);font-size:13px}
+.tool-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+@media(min-width:900px){.tool-links{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tool-links a{color:var(--paper);text-decoration:none;font-weight:500}
+.tool-links a:hover{color:var(--blue-soft)}
+.tool-links small{display:block;color:var(--mist);font-size:13px;line-height:1.4;margin-top:2px}
+@media(max-width:500px){.home-hero{padding-block:22px 20px}.home-hero .actions .btn{flex:1 1 auto;padding-inline:10px}.price-line .sep{margin:0 5px}}
 @scope (.lab) {
 .flex,.controls,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.flex{justify-content:space-between}.tabs{gap:0}
 button,select{border:1px solid var(--line-strong);background:var(--panel);color:var(--paper);padding:10px 14px;min-height:44px;font:500 15px var(--sans);cursor:pointer;border-radius:4px}
@@ -261,86 +283,28 @@ details p,section p{margin:10px 0}#market{height:550px;margin:18px 0 44px}#empty
 <header class="topbar">
 <div class="wrap">
 <a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a>
-<nav class="nav" aria-label="Primary"><a href="/#rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav>
+<nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav>
 </div>
 </header>
 <main id="top">
-<div class="wrap start">
-<div class="left">
-<div class="copy"><p class="kicker">Free market research · No login</p>
-<h1>Which sectors hold up <em>when the market falls?</em></h1>
-<p class="lead">Compare 11 sectors with SPY, inspect today’s stock heatmap or rank a watchlist using your own daily prices.</p>
-<div class="actions"><a class="btn primary" href="#heatmap">Stock heatmap ↓</a><a class="btn" href="/research">Rank my watchlist →</a></div></div>
-</div>
-<div class="chart"><p class="kicker">SPY &amp; 11 sectors · Current charts</p><div id="market" class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/stocks-usa/sectorandindustry-sector/" target="_blank" rel="noopener">US sectors on TradingView</a></div>
-<script async src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js">
-{"colorTheme":"dark","dateRange":"1M","showChart":true,"locale":"en","width":"100%","height":"100%","showSymbolLogo":true,"tabs":[{"title":"US sectors","symbols":[{"s":"AMEX:SPY","d":"S&P 500"},{"s":"AMEX:XLC","d":"Communication"},{"s":"AMEX:XLY","d":"Discretionary"},{"s":"AMEX:XLP","d":"Staples"},{"s":"AMEX:XLE","d":"Energy"},{"s":"AMEX:XLF","d":"Financials"},{"s":"AMEX:XLV","d":"Health care"},{"s":"AMEX:XLI","d":"Industrials"},{"s":"AMEX:XLB","d":"Materials"},{"s":"AMEX:XLRE","d":"Real estate"},{"s":"AMEX:XLK","d":"Technology"},{"s":"AMEX:XLU","d":"Utilities"}]}]}
-</script></div>
-<p class="chart-note">Select a sector to change the chart. <a href="https://www.tradingview.com/markets/stocks-usa/sectorandindustry-sector/">View sectors on TradingView ↗</a> · Quotes may be delayed.</p></div>
-</div>
-<section class="lab" id="rotation"><div class="wrap">
-<p class="kicker">Interactive study · Dec 31, 2026</p>
-<h2>Six sectors beat SPY. <em>Only three gained.</em></h2>
-<p class="intro">SPY fell 1.23% over 30 trading sessions. Switch from “Beat SPY” to “Positive &amp; beat SPY” to see which three stayed above zero. These filters use a fixed historical snapshot.</p>
-<div class="route"><a href="/research">Recalculate with daily prices →</a><a href="/research#scenario">Test a historical scenario</a><a href="/#heatmap">Current stock heatmap</a></div><div class="flex"><div class="tabs"><button id="sector">11 sector ETFs</button><button id="stock">14 stock examples</button></div><a href="/market-rotation" id="full">Full dashboard &amp; original chart →</a></div>
-<div class="controls">
-<label>Trading sessions<select id="period"><option>5</option><option>21</option><option selected>30</option><option>63</option></select></label>
-<label>Return filter<select id="mode"><option value="all">All returns</option><option value="ahead">Beat SPY</option><option value="gain">Positive &amp; beat SPY</option><option value="less">Lost less than SPY</option><option value="steady">Gained in all 4 windows</option><option value="red">Up on most SPY down days (30D)</option></select></label>
-<label>60-day correlation<select id="corr"><option value="all">Any</option><option value="low">Below 0.30</option><option value="inverse">Below zero</option></select></label>
-<label>Rank by<select id="rank"><option value="return">Highest return</option><option value="down">Most up days</option><option value="corr">Lowest correlation</option></select></label>
-<button id="reset">Reset</button><button id="copy">Copy link</button></div>
-<p id="summary" aria-live="polite"></p>
-<noscript>Enable JavaScript to filter the table or open the original chart below.</noscript>
-<table aria-label="Historical rotation results"><thead><tr><th>Symbol</th><th class="plot" style="text-align:center">Loss &nbsp; / &nbsp; Gain</th><th id="ret">Return</th><th>vs SPY<br>(pp)</th><th>Corr.<br>60D</th><th>Up when<br>SPY fell</th></tr></thead><tbody></tbody></table>
-<p id="empty" hidden>No matches. Try a longer window or relax the correlation filter.</p>
-<p class="note">Historical study using indicative TradingView data. Returns use trading sessions and rounded price changes. The final column always covers the 16 SPY down days in the last 30 sessions. Copy a link to reopen these filters.</p>
-<details><summary>How we screened 503 symbols and found 14 examples</summary>
-<p>We ran the same 30-session test on the S&amp;P 500. Of 503 symbols, 203 gained and beat SPY. We then required positive returns over 5, 21 and 63 sessions, and a 60-session correlation of daily returns below 0.30.</p>
-<p>We required at least eight SPY down days, a gain on more than half of them and a positive average return across all of them. Fourteen symbols passed. The stock tab starts with those 14, so changing the window only reorders or filters this sample.</p>
-<p>Subtract SPY’s return from the asset’s return to get the gap in percentage points (pp). A negative correlation can indicate opposite movement. A reading near zero says little about what happens in a selloff.</p></details>
-<script>
-const sectors=[
-['XLC','Communication',-2.32,2.73,8.23,3.62,.69,5],
-['XLI','Industrials',-1.89,-2.72,.39,-1.93,.86,2],
-['XLRE','Real estate',-2.11,.32,.25,7.42,.47,7],
-['XLK','Technology',-2.29,-1.54,-.17,-17.60,.93,1],
-['XLY','Discretionary',-1.32,-3.77,-.23,7.37,.81,4],
-['XLE','Energy',1.95,-.55,-.98,.06,.19,8],
-['XLU','Utilities',-1.68,-2.89,-1.84,7.41,.41,6],
-['XLV','Health care',-.06,-.63,-3.01,8.10,.39,5],
-['XLB','Materials',-.79,-5.38,-3.78,.78,.68,6],
-['XLF','Financials',-1.12,-3.41,-3.80,2.69,.71,4],
-['XLP','Staples',-.55,-2.92,-3.91,9.40,.06,7]]
-const stocks=[
-['VZ','Verizon',.59,9.32,11.39,11.27,-.07,11],['CPRT','Copart',.30,12.24,7.89,24.33,-.08,12],['DGX','Quest Diagnostics',1.14,3.69,6.72,18.39,.29,11],
-['NOC','Northrop Grumman',1.32,5.63,5.96,21.62,.07,9],['DG','Dollar General',.11,4.74,5.44,18.39,.17,9],['MCD','McDonald’s',1.30,6.15,4.62,24.47,.07,10],['CBOE','Cboe',3.15,5.76,4,38.85,-.17,11],['CME','CME Group',1.30,1.56,3.93,22.14,-.07,10],['ADP','ADP',1.68,1.71,3.07,20.38,-.04,10],['HSY','Hershey',2.55,.40,1.54,10.72,-.19,11],['TYL','Tyler Technologies',2.62,1.14,1.54,25.91,-.04,10],['TSN','Tyson Foods',1.74,4.14,.86,27.20,-.34,13],['CAH','Cardinal Health',1.02,5.91,.61,22.11,-.04,10],['MCK','McKesson',.60,4.63,.12,21.60,-.06,9]]
-const get=id=>document.getElementById(id),params=new URLSearchParams(location.search),controls=[...document.querySelectorAll('.lab select')]
-let stock=params.get('set')==='stocks'
-const fmt=v=>(v>0?'+':'')+v.toFixed(2), sign=v=>v>0?'pos':v<0?'neg':''
-function render(){
- const [days,mode,corr,rank]=controls.map(e=>e.value),k=2+['5','21','30','63'].indexOf(days),spy=[-1.50,-2.12,-1.23,-5.31][k-2],data=stock?stocks:sectors
- const matches=data.filter(r=>(corr==='all'||r[6]<(corr==='low'?.30:0))&&(mode==='all'||(mode==='steady'?r.slice(2,6).every(x=>x>0):mode==='red'?r[7]>8:r[k]>spy&&(mode==='ahead'||(mode==='gain'?r[k]>0:r[k]<0)))))
- matches.sort((a,b)=>(rank==='down'?b[7]-a[7]:rank==='corr'?a[6]-b[6]:0)||b[k]-a[k])
- get('sector').setAttribute('aria-pressed',!stock);get('stock').setAttribute('aria-pressed',stock)
- get('summary').textContent=matches.length+' of '+data.length+(stock?' stock examples':' sector ETFs')+' shown   ·   SPY '+fmt(spy)+'% over '+days+' sessions'
- get('ret').textContent=days+'D %';get('empty').hidden=matches.length>0
- const max=Math.max(...data.map(r=>Math.abs(r[k])))
- document.querySelector('.lab tbody').innerHTML=matches.map(r=>{
- const a=r[k],gap=a-spy,w=49*Math.abs(a)/max
- return '<tr><td>'+r[0]+'<span>'+r[1]+'</span></td><td class="plot '+sign(a)+'"><b class="rail"><i style="width:'+w+'%;left:'+(a<0?50-w:50)+'%"></i></b></td><td class="'+sign(a)+'">'+fmt(a)+'</td><td class="'+sign(gap)+'">'+fmt(gap)+'</td><td>'+r[6].toFixed(2)+'</td><td>'+r[7]+'/16</td></tr>'
- }).join('')
- const q=new URLSearchParams();if(stock)q.set('set','stocks');controls.forEach(e=>q.set(e.id,e.value))
- get('full').href='/market-rotation?'+q
-}
-controls.forEach(e=>{if([...e.options].some(o=>o.value===params.get(e.id)))e.value=params.get(e.id);e.onchange=render})
-get('stock').onclick=()=>{stock=true;render()};get('sector').onclick=()=>{stock=false;render()}
-get('reset').onclick=()=>{stock=false;controls.forEach((e,i)=>e.selectedIndex=i===0?2:0);render()}
-get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(get('full').href);get('copy').textContent='Copied';setTimeout(()=>get('copy').textContent='Copy link',2000)}catch{prompt('Copy your filtered view',get('full').href)}}
-render()
-</script></div></section>
-<section class="wrap desk" id="heatmap"><p class="eyebrow">S&amp;P 500 · TradingView · Quotes may be delayed</p><h2>Where are stocks gaining today?</h2><p>Compare the largest companies with the smaller tiles around them. Tile area represents market value. Color represents price change.</p><div class="tradingview-widget-container" style="height:510px"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/heatmap/stock/" target="_blank" rel="noopener">Stock Heatmap by TradingView</a></div><script async src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js">
-{"dataSource":"SPX500","blockSize":"market_cap_basic","blockColor":"change","grouping":"sector","locale":"en","symbolUrl":"","colorTheme":"dark","hasTopBar":true,"isDataSetEnabled":true,"isZoomEnabled":true,"hasSymbolTooltip":true,"isMonoSize":false,"width":"100%","height":475}
-</script></div></section><section class="wrap desk" id="explainers"><p class="eyebrow">Free research tools</p><h2>Test a chart, a watchlist or a strategy</h2><div class="tiles"><a href="/research"><strong>Rank a watchlist →</strong><small>See rank changes, breadth and correlations on your own dates.</small></a><a href="/indicator-lab"><strong>Replay an indicator →</strong><small>Step forward one close at a time to see when a pivot appears.</small></a><a href="/research#scenario"><strong>Study past declines →</strong><small>Compare what followed a losing streak with all starting dates.</small></a><a href="/calculators"><strong>Check trading costs →</strong><small>Measure drawdown after fees or compare two ETF portfolios.</small></a></div><div class="route" id="scripts"><a href="/indicators">Search all indicator guides</a><a href="/indicators#scripts">Free Pine scripts</a><a href="/repaint-checker">Check code for repainting</a></div></section><div class="wrap desk"><div id="updates"><h2 id="tt-signup-h">Get the next free teardown</h2><p class="sub">Learn to spot signals that arrive late or disappear when a chart refreshes. We’ll email you when we publish a new breakdown or free tool, about twice a month.</p>
+<section class="home-hero"><div class="wrap">
+<p class="kicker">Pine Script · TradingView indicators</p>
+<h1>What your indicator computes, <em>line by line.</em></h1>
+<p class="price-line"><a href="/fix" data-go="fix-hero">Script fix $29</a><span class="sep" aria-hidden="true">·</span><a href="/audit" data-go="audit-hero">Audit from $49</a><span class="sep" aria-hidden="true">·</span><a href="/indicators">Free indicator teardowns</a></p>
+<p class="lead">We read the published code of popular TradingView indicators and show what each one computes and where it fails. Script broken or AI-written? Send it and get back a version that compiles in TradingView, or a full refund.</p>
+<div class="actions"><a class="btn primary" href="/fix" data-go="fix-hero-btn">Fix my script · $29 →</a><a class="btn" href="/indicators">Read the teardowns</a></div>
+<p class="micro"><span>Teardowns free, no sign-up</span><span><a href="/fiverr-fix" data-go="fiverr-hero">Small fix from $5 on Fiverr</a></span><span>Education, not advice</span></p>
+</div></section>
+<section class="wrap tool-row" id="explainers"><p class="kicker">Free tools · No login</p>
+<ul class="tool-links">
+<li><a href="/indicator-lab">Indicator replay</a><small>Step one close at a time to see when a pivot is really known.</small></li>
+<li><a href="/research">Research workbench</a><small>Rank a watchlist on your own daily prices.</small></li>
+<li><a href="/calculators">Calculators</a><small>Trading costs, drawdown, ETF overlap, yield curve.</small></li>
+<li><a href="/market-rotation">Market rotation study</a><small>11 sectors vs SPY, live sector charts and heatmap.</small></li>
+<li><a href="/repaint-checker">Repaint checker</a><small>Paste Pine code and see which patterns repaint.</small></li>
+</ul>
+<div class="route" id="scripts"><a href="/indicators">Search all indicator guides</a><a href="/indicators#scripts">Free Pine scripts</a><a href="/research#scenario">Study past declines</a></div>
+</section><div class="wrap desk"><div id="updates"><h2 id="tt-signup-h">Get the next free teardown</h2><p class="sub">Learn to spot signals that arrive late or disappear when a chart refreshes. We’ll email you when we publish a new breakdown or free tool, about twice a month.</p>
 <form class="tt-signup-form" action="https://app.kit.com/forms/10025491/subscriptions" method="post">
 <label class="tt-sr" for="tt-email">Email address</label>
 <input id="tt-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
@@ -356,11 +320,11 @@ render()
 <p>The explainers, the repaint checker and every script cost nothing. The rest are digital downloads, one monthly letter and a paid script audit and a $29 script fix (refunded if it does not compile), sold through Gumroad.</p>
 </div>
 <ul class="prices" id="letter">
-<li><div><h3>Teardown Letter</h3><p class="what">One widely used indicator or strategy taken apart every month: what it claims, what it actually computes, and the conditions under which it will mislead you. Sometimes the verdict is that it holds up. Volume One covers RSI, MACD and Order Blocks. A new issue follows each month. No win rates, no backtest results, and no claim that any of it makes money. Arithmetic and definitions only.</p></div><p class="amt">$19<small>per month</small></p><a class="btn primary" href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=home-row&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Subscribe - $19/month</a>
+<li><div><h3>Teardown Letter</h3><p class="what">One widely used indicator or strategy taken apart every month: what it claims, what it actually computes, and the conditions under which it will mislead you. Sometimes the verdict is that it holds up. Volume One covers RSI, MACD and Order Blocks. A new issue follows each month. No win rates or backtest results for the tools it covers, and no claim that any of it makes money. Arithmetic and definitions only.</p></div><p class="amt">$19<small>per month</small></p><a class="btn primary" data-go="letter-price" href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=home-row&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Subscribe - $19/month</a>
 <details class="faq"><summary>What you get, how to cancel, and a sample</summary><div class="qa"><p><b>What do I get?</b><br>Designed PDF issues, delivered by Gumroad to your email and your Gumroad library. See the current contents on Gumroad before subscribing.<br><br><strong>How do I cancel?</strong><br>Use the Manage membership link in your Gumroad receipt email, any time. No lock-in.<br><br><strong>Is this trading advice?</strong><br>No. It is education: definitions and arithmetic, with no signals and no recommendations.</p><p>Billed monthly through Gumroad. Cancel anytime.</p><div><b>From No. 1 (RSI)</b><br><strong>What it actually computes</strong><br><br>Wilder's Relative Strength Index, in full:<pre style="font-family:var(--mono);font-size:inherit;line-height:1.5;white-space:pre-wrap;margin:10px 0">RS  = (smoothed average gain over N) / (smoothed average loss over N)
 RSI = 100 - 100 / (1 + RS)</pre>Two details matter more than the formula itself.<br><br>The "average" is not an average. Wilder used his own smoothing - an exponential filter with alpha = 1/N, not a simple mean of the last N bars.<br><br>The inputs are close-to-close changes. Nothing else enters. Not the high, not the low, not the volume, not the order of events inside the bar.<br><br>So RSI is a smoothed ratio of recent up-closes to recent down-closes, squashed onto a 0-100 scale. That is the entire content. Everything an RSI can tell you is already in the sequence of closes; the indicator is a compression of that sequence, not an addition to it.<br><br><strong>"Overbought" means the security has been going up</strong><br><br>Strip the vocabulary away. A high RSI is a statement that recent closes have risen more than they have fallen, smoothed. That is it. There is no mechanism inside the formula that makes a high reading imply a coming reversal, and nothing in the arithmetic that knows what "too far" means.<br><br>If someone tells you RSI over 70 means a security is due to fall, ask what in the formula produces the word "due". There isn't anything. The claim may still be true for some instrument in some regime - but it is not a property of the indicator, and it has to be demonstrated separately every time.<br><br>Excerpt from Teardown No. 1 (RSI). Every issue follows the same pattern: what the tool computes, what follows from the arithmetic, and where it misleads.</div></div></details></li>
-<li><div><h3>Pine Script Fix</h3><p class="what">Send one broken or AI-written Pine Script, up to 300 lines. An AI model drafts a fixed v6 version, it is compiled in TradingView's Pine Editor and loaded on a chart, and you get the code back within 24 hours with a note of each change. Full refund if it does not compile on your chart. Compiling is not being right: the logic still runs as written.</p></div><p class="amt">$29<small>one script, refunded if it fails to compile</small></p><a class="btn" href="/fix">See the fix - $29</a></li>
-<li><div><h3>Pine Script Audit</h3><p class="what">Send one script. An AI model reads every line and writes a report on where it repaints, where its backtest flatters it and where its logic slips, with line numbers. No verdict on whether it makes money. It finds problems in the code it can read, so it cannot prove a script is safe. 50% deposit, the rest on delivery.</p></div><p class="amt">$49<small>report, or $149 with fixed code</small></p><a class="btn" href="/audit">See the audit - from $49</a></li>
+<li><div><h3>Pine Script Fix</h3><p class="what">Send one broken or AI-written Pine Script, up to 300 lines. An AI model drafts a fixed v6 version, it is compiled in TradingView's Pine Editor and loaded on a chart, and you get the code back within 24 hours with a note of each change. Full refund if it does not compile on your chart. Compiling is not being right: the logic still runs as written.</p></div><p class="amt">$29<small>one script, refunded if it fails to compile</small></p><a class="btn" href="/fix" data-go="fix-price">See the fix - $29</a></li>
+<li><div><h3>Pine Script Audit</h3><p class="what">Send one script. An AI model reads every line and writes a report on where it repaints, where its backtest flatters it and where its logic slips, with line numbers. No verdict on whether it makes money. It finds problems in the code it can read, so it cannot prove a script is safe. 50% deposit, the rest on delivery.</p></div><p class="amt">$49<small>report, or $149 with fixed code</small></p><a class="btn" href="/audit" data-go="audit-price">See the audit - from $49</a></li>
 <li><div><h3>Integrity Checklist</h3><p class="what">The 28 ways a backtest lies, and a practical way to catch yours before relying on it. <a href="/checklist-sample">See all 28 and three in full</a>.</p></div><p class="amt">$19<small>one-off</small></p><a class="btn" href="https://taughttotrade.gumroad.com/l/integrity-checklist?utm_source=site&amp;utm_medium=home-row&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Buy the checklist - $19</a></li>
 <li><div><h3>Edge Ledger</h3><p class="what">A trade journal and position-sizing workbook for recording decisions, risk, and review.</p></div><p class="amt">$39<small>one-off</small></p><a class="btn" href="https://taughttotrade.gumroad.com/l/edge-ledger?utm_source=site&amp;utm_medium=home-row&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Buy Edge Ledger - $39</a></li>
 <li><div><h3>Starter Bench</h3><p class="what">Both tools together, $9 less than buying them separately.</p></div><p class="amt">$49<small>one-off</small></p><a class="btn" href="https://taughttotrade.gumroad.com/l/starter-bench-native?utm_source=site&amp;utm_medium=home-row&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Buy the bundle - $49</a></li>
@@ -374,7 +338,7 @@ RSI = 100 - 100 / (1 + RS)</pre>Two details matter more than the formula itself.
 <div><p class="kicker">How we work</p><h2>No signals. <em>No promises.</em></h2><p class="intro">Practical tools and process education for people who would rather inspect the method than inherit a conclusion.</p></div>
 <dl class="terms">
 <div><dt>Signals</dt><dd>None. Scripts use <code>alertcondition()</code>, so you decide whether to set an alert and what it means.</dd></div>
-<div><dt>Claims</dt><dd>No win rates, no backtest results and no income claims, anywhere.</dd></div>
+<div><dt>Claims</dt><dd>No win rates or backtest results for our scripts or products, and no income claims. Tools that measure your own data show the sample size and a baseline.</dd></div>
 <div><dt>Failures</dt><dd>Every page and every script says where it fails.</dd></div>
 <div><dt>Code</dt><dd>Open source on TradingView and GitHub. Rebuilds credit the original authors.</dd></div>
 <div><dt>Billing</dt><dd>Through Gumroad. The Letter cancels any time from your receipt email.</dd></div>
@@ -391,12 +355,18 @@ RSI = 100 - 100 / (1 + RS)</pre>Two details matter more than the formula itself.
 <div class="cols">
 <div><h3>Read</h3><ul><li><a href="/repaint-checker">Repaint checker</a></li><li><a href="/repainting">What is repainting?</a></li><li><a href="/tradingview-backtest-accuracy">Is backtesting accurate?</a></li><li><a href="/#explainers">All explainers</a></li></ul></div>
 <div><h3>Scripts</h3><ul><li><a href="https://www.tradingview.com/u/taughttotrade/" target="_blank" rel="noopener">On TradingView</a></li><li><a href="https://github.com/obekheet/pine-script-indicators" target="_blank" rel="noopener">Code on GitHub</a></li><li><a href="/#scripts">All scripts</a></li></ul></div>
-<div><h3>Shop</h3><ul><li><a href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Teardown Letter</a></li><li><a href="https://taughttotrade.gumroad.com/l/field-edition?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Free checklist</a></li><li><a href="/#prices">All prices</a></li></ul></div>
+<div><h3>Shop</h3><ul><li><a data-go="letter-foot" href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Teardown Letter</a></li><li><a href="https://taughttotrade.gumroad.com/l/field-edition?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Free checklist</a></li><li><a href="/#prices">All prices</a></li></ul></div>
 <div><h3>About</h3><ul><li><a href="/#principles">How we work</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
 </div>
 <div class="legal"><p>Educational tools only, not investment advice. Trading involves substantial risk of loss. No performance claims. You set your own alerts; nothing here sends buy/sell signals.</p><p>&copy; 2026 Taught to Trade</p></div>
 </div>
 </footer>
+<script>
+/* M-140 (2027-01-01): a click on a paid link records the virtual page /home/go-<name> in Cloudflare Web Analytics, then
+   restores the real URL. Same trick as the checker's /ran (PROGRESS "Counts:"); with the Navigation API the replaceState
+   back records one extra view of "/", so subtract one "/" per go- row when reading homepage visits. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-go]');if(!a||!window.history||!history.pushState||a.dataset.counted)return;a.dataset.counted='1';var here=location.pathname+location.search+location.hash;try{history[window.navigation?'replaceState':'pushState'](history.state,'','/home/go-'+a.dataset.go);}catch(x){}finally{try{history.replaceState(history.state,'',here);}catch(x){}}},true);
+</script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0f6d58dfdf749eb83ae8e75100eb65c"}'></script>
 <!-- End Cloudflare Web Analytics -->
