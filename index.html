@@ -209,6 +209,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .announce{padding-left:16px;padding-right:16px}
 @media(max-width:640px){.hide-sm{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:700px){.hero .wrap>*{min-width:0}.hero .actions .btn{max-width:100%;white-space:normal;padding:10px 14px}.hero .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:880px){.nav a[href="/market-rotation"]{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://taughttotrade.com/#org","name":"Taught to Trade","alternateName":"taughttotrade","url":"https://taughttotrade.com/","description":"Teardowns of popular TradingView indicators: what they actually compute and where they fail. Free open-source Pine Script tools. Education only, no signals.","sameAs":["https://www.tradingview.com/u/taughttotrade/","https://taughttotrade.gumroad.com/"]},{"@type":"WebSite","@id":"https://taughttotrade.com/#site","name":"Taught to Trade","alternateName":"taughttotrade.com","url":"https://taughttotrade.com/","publisher":{"@id":"https://taughttotrade.com/#org"}}]}</script></head>
 <body>
@@ -218,6 +219,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 <a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a>
 <nav class="nav" aria-label="Primary">
 <a href="#explainers">Explainers</a>
+<a href="/market-rotation">Rotation</a>
 <a href="#scripts">Scripts</a>
 <a class="nav-prices" href="#prices">Prices</a>
 <a class="btn primary" href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=header&amp;utm_campaign=home" target="_blank" rel="nofollow noopener">Subscribe<span class="btn-long"> $19/mo</span></a>
@@ -233,6 +235,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 <p class="lead">We read the published code of popular TradingView indicators, explain what each one actually computes and where it fails, then rebuild it open source with the parts the original hides. The machine shop, not the treasure map.</p>
 <div class="actions">
 <a class="btn primary" href="#explainers">Read a free teardown <span class="arr">&rarr;</span></a>
+<a class="btn" href="/market-rotation">Explore sector rotation <span class="arr">&rarr;</span></a>
 <a class="btn" href="/repaint-checker">Check a script for repainting <span class="arr">&rarr;</span></a>
 <a class="btn" href="/fix">Script won't compile? Fixed in 24 hours - $29 <span class="arr">&rarr;</span></a>
 </div>
@@ -316,6 +319,7 @@ buy = crossover(<mark>ema(price, 1)</mark>, stop)</code></pre>
 <p>Each page takes one indicator apart: the formula, what the settings change, whether it repaints, and where it fails. Free, no sign-up.</p>
 </div>
 <ol class="rows" id="explainer-rows">
+<li class="tool"><a class="row-link" href="/market-rotation"><span class="row-name">What rose while SPY fell?</span><span class="row-desc">Filter 11 sectors and 14 stock examples by return and correlation. Compare the December study with current charts.</span><span class="row-tag">Rotation</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li class="tool"><a class="row-link" href="/repaint-checker"><span class="row-name">Does my script repaint? Free checker</span><span class="row-desc">Paste the source of any open-source Pine script and get the lines matching known repaint patterns (lookahead, request.security, varip, plot offsets and more) with the documented fix. It runs in your browser and nothing is uploaded. It flags risk; it cannot prove a script is safe.</span><span class="row-tag">Free tool</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li><a class="row-link" href="/vwap"><span class="row-name">What VWAP actually computes</span><span class="row-desc">The one formula that explains why VWAP chases price in the morning and barely moves after lunch, and what that does to "touches".</span><span class="row-tag">VWAP</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>
 <li><a class="row-link" href="/supertrend"><span class="row-name">Supertrend settings, explained</span><span class="row-desc">What the ATR length and multiplier actually change, why there is no best setting, and whether Supertrend repaints.</span><span class="row-tag">Supertrend</span><span class="row-go" aria-hidden="true">&rarr;</span></a></li>

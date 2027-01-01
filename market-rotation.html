@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1526">
+<meta name="google-site-verification" content="J0xi5-3gTTZMmoG9m20q09_LqHWoWn-GfsUZaxWgMqM" />
+<title>Market rotation vs SPY | Free sector and stock filters | Taught to Trade</title>
+<meta name="description" content="Compare 11 sector ETFs with SPY, explore 14 stock examples from December 2026 and check current sector charts. Filter by returns and correlation.">
+<link rel="canonical" href="https://taughttotrade.com/market-rotation">
+<meta property="og:title" content="What rose while SPY fell?">
+<meta property="og:image" content="https://s3.tradingview.com/snapshots/c/cb3zZ7cv.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one 1180px column; every section = kicker + two-tone heading on the left, content on the right or below.
+   Rows (explainers, scripts, prices) replace cards; hairline rules separate them. Dark only, like the explainer pages. */
+:root{--ink:#0e1526;--ink-2:#0a0f1c;--panel:#141e33;--paper:#f5f2ea;--mist:#bdc5d5;--dim:#8b95a8;--blue:#2f6fed;--blue-soft:#8fb0ff;
+--amber:#e8a13c;--line:rgba(245,242,234,.12);--line-strong:rgba(245,242,234,.28);--max:1180px;
+--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Consolas,monospace;
+--display:clamp(2.6rem,1.6rem + 4.4vw,5.4rem);--h2:clamp(2rem,1.5rem + 2vw,3.2rem);--lead:clamp(1.08rem,1rem + .35vw,1.3rem);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:300;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1 em,h2 em{font-style:normal;color:var(--blue-soft)}
+p{margin:0}
+.wrap{width:100%;max-width:calc(var(--max) + 2 * 32px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:768px){.wrap{padding-left:32px;padding-right:32px}}
+.kicker,.label,.nav a,.btn,.micro,.row-tag,.ledger dt{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.kicker{color:var(--dim);margin-bottom:18px}
+.lead{font-size:var(--lead);line-height:1.5;color:var(--mist);max-width:60ch}
+.muted{color:var(--mist)}
+/* announcement + header */
+.announce{border-bottom:1px solid var(--line);text-align:center;font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding-block:10px}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(14,21,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{text-decoration:none;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font:400 .66rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{text-decoration:none;color:var(--mist)}
+.nav a:hover{color:var(--paper)}
+.nav .btn{color:#fff}
+@media(max-width:700px){.nav a:not(.btn):not(.nav-prices){display:none}.nav{gap:16px}}@media(max-width:520px){.brand small,.btn-long{display:none}}@media(max-width:420px){.nav .btn{padding:0 12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid var(--line-strong);border-radius:2px;text-decoration:none;color:var(--paper);background:transparent;white-space:nowrap}</style><style>
+main{padding-block:42px}h1{font-size:clamp(36px,5vw,64px)}h2{font-size:clamp(27px,3vw,40px);margin-bottom:14px}section,footer{border-top:1px solid var(--line);padding-block:32px;margin-top:36px;scroll-margin-top:64px}
+p{color:var(--mist);max-width:76ch}main a,footer a{color:var(--blue-soft)}.kicker{color:var(--amber);font-size:14px}.lead{margin:16px 0 25px}
+.flex,.controls,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.flex{justify-content:space-between}.tabs{gap:0}
+button,select{border:1px solid var(--line-strong);background:var(--panel);color:var(--paper);padding:10px 14px;min-height:44px;font:500 15px var(--sans);cursor:pointer;border-radius:4px}
+button[aria-pressed=true]{background:#2862d4;color:white;border-color:#6090ec}button:hover,select:hover{border-color:var(--blue-soft)}
+.controls{margin:20px 0;align-items:end}.controls label{display:grid;gap:5px;color:var(--mist);font-size:14px}.controls select{width:100%}
+#summary{background:var(--panel);padding:16px 18px;border-left:3px solid var(--blue-soft);margin:16px 0;max-width:none;color:var(--paper)}
+table{border-collapse:collapse;width:100%;font:16px var(--mono);font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:12px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:500 14px var(--sans);color:var(--mist)}td:first-child,th:first-child{text-align:left}
+td span{font:14px var(--sans);color:var(--mist);margin-left:12px}tr:hover td{background:#18243d}
+.pos{color:#61e3b7}.neg{color:#ff9a90}.plot{width:27%}.rail{display:block;position:relative;height:12px;background:linear-gradient(90deg,transparent 49.7%,#76849a 49.7% 50.3%,transparent 50.3%)}i{position:absolute;height:100%;background:currentColor;border-radius:2px}
+.note,figcaption{font:14px/1.65 var(--sans);color:var(--mist);margin:14px 0}figure{margin:24px 0 0}img{width:100%;display:block}summary{cursor:pointer;color:var(--blue-soft);padding:12px 0}
+details p,section p{margin:10px 0}#market{height:550px;margin:18px 0 44px}#empty{text-align:center;padding:26px;max-width:none}
+@media(max-width:840px){.plot{display:none}td span{display:block;margin:4px 0 0;white-space:normal}.controls label{flex:auto}}
+@media(max-width:580px){th,td{font-size:13px;padding:10px 2px}td span{font-size:12px;max-width:88px}th{white-space:normal}main{padding-block:26px}.tabs{width:100%}.tabs button{flex:auto;padding-inline:6px}.controls{gap:8px}.controls label{width:46%}select{padding:7px;font-size:14px}.controls button{flex:auto}.nav{gap:6px}.nav .btn{font-size:12px}.brand{font-size:16px}}
+</style></head><body>
+<header class="topbar"><div class="wrap"><a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav"><a href="/#explainers">Explainers</a><a href="/#scripts">Scripts</a><a class="btn" href="#current">Current charts ↓</a></nav></div></header>
+<main class="wrap">
+<p class="kicker">Market rotation · Dec 31, 2026</p>
+<h1>What rose <em>while SPY fell?</em></h1>
+<p class="lead">In this historical snapshot, SPY lost 1.23% over 30 trading sessions. Six sectors beat it, but only three made a gain. Try both filters to see the difference.</p>
+<div class="flex"><div class="tabs"><button id="sector">11 sector ETFs</button><button id="stock">14 stock examples</button></div><a href="#source">View original chart ↓</a></div>
+<div class="controls">
+<label>Trading sessions<select id="period"><option>5</option><option>21</option><option selected>30</option><option>63</option></select></label>
+<label>Return filter<select id="mode"><option value="all">All returns</option><option value="ahead">Beat SPY</option><option value="gain">Positive &amp; beat SPY</option><option value="less">Lost less than SPY</option></select></label>
+<label>60-day correlation<select id="corr"><option value="all">Any</option><option value="low">Below 0.30</option><option value="inverse">Below zero</option></select></label>
+<label>Rank by<select id="rank"><option value="return">Highest return</option><option value="down">Most up days</option><option value="corr">Lowest correlation</option></select></label>
+<button id="reset">Reset</button><button id="copy">Copy link</button></div>
+<p id="summary" aria-live="polite"></p>
+<noscript>Enable JavaScript to filter the table or open the original chart below.</noscript>
+<table aria-label="Historical rotation results"><thead><tr><th>Symbol</th><th class="plot" style="text-align:center">Loss &nbsp; / &nbsp; Gain</th><th id="ret">Return</th><th>vs SPY<br>(pp)</th><th>Corr.<br>60D</th><th>Up when<br>SPY fell</th></tr></thead><tbody></tbody></table>
+<p id="empty" hidden>No matches. Try a longer window or relax the correlation filter.</p>
+<p class="note">Historical study using indicative TradingView data. Returns use trading sessions and rounded price changes. The final column always covers the 16 SPY down days in the last 30 sessions. Bookmark this page to keep your filters.</p>
+<details><summary>How we screened 503 symbols and found 14 examples</summary>
+<p>We ran the same 30-session test on the S&amp;P 500. Of 503 symbols, 203 gained and beat SPY. We then required positive returns over 5, 21 and 63 sessions, and a 60-session correlation of daily returns below 0.30.</p>
+<p>We required at least eight SPY down days, a gain on more than half of them and a positive average return across all of them. Fourteen symbols passed. The stock tab starts with those 14, so changing the window only reorders or filters this sample.</p>
+<p>Subtract SPY’s return from the asset’s return to get the gap in percentage points (pp). A negative correlation can indicate opposite movement. A reading near zero says little about what happens in a selloff.</p></details>
+<section id="current"><p class="kicker">Market check / TradingView</p><h2>How do the sectors look now?</h2><p>Select a symbol to check its chart. TradingView supplies this panel separately and quotes may be delayed. The December study above stays fixed.</p>
+<div id="market" class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/stocks-usa/sectorandindustry-sector/" target="_blank" rel="noopener">US sectors on TradingView</a></div>
+<script async src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js">
+{"colorTheme":"dark","dateRange":"1M","showChart":true,"locale":"en","width":"100%","height":550,"showSymbolLogo":true,"tabs":[{"title":"US sectors","symbols":[{"s":"AMEX:SPY","d":"S&P 500"},{"s":"AMEX:XLC","d":"Communication"},{"s":"AMEX:XLY","d":"Discretionary"},{"s":"AMEX:XLP","d":"Staples"},{"s":"AMEX:XLE","d":"Energy"},{"s":"AMEX:XLF","d":"Financials"},{"s":"AMEX:XLV","d":"Health care"},{"s":"AMEX:XLI","d":"Industrials"},{"s":"AMEX:XLB","d":"Materials"},{"s":"AMEX:XLRE","d":"Real estate"},{"s":"AMEX:XLK","d":"Technology"},{"s":"AMEX:XLU","d":"Utilities"}]}]}
+</script></div>
+<a href="https://www.tradingview.com/markets/stocks-usa/sectorandindustry-industry/">Explore current industry performance on TradingView →</a></section>
+<section id="source"><p class="kicker">Original chart / Dec 31, 2026</p><h2>Where the filter fails</h2><p>Communication services gained 8.23% over 30 sessions. Yet XLC rose on only five of the 16 days SPY fell. A strong month and protection on a bad day are two different questions.</p>
+<figure><a href="https://www.tradingview.com/x/cb3zZ7cv/"><img loading="lazy" src="https://s3.tradingview.com/snapshots/c/cb3zZ7cv.png" alt="TradingView screenshot showing XLC, XLI and XLRE above zero over 30 sessions"></a><figcaption>Chart by <a href="https://www.tradingview.com/x/cb3zZ7cv/">TradingView · Open full-size snapshot ↗</a> &nbsp; / &nbsp; Taught to Trade’s Market Rotation vs SPY indicator</figcaption></figure>
+<p>These are selected historical examples. The screen measures past behavior and cannot establish future returns or independence from the market. Educational use only.</p></section>
+<footer><a href="/">Taught to Trade</a> &nbsp; / &nbsp; <a href="/#scripts">Free scripts</a> &nbsp; / &nbsp; <a href="/repaint-checker">Repaint checker</a></footer></main>
+<script>
+const sectors=[
+['XLC','Communication',-2.32,2.73,8.23,3.62,.69,5],
+['XLI','Industrials',-1.89,-2.72,.39,-1.93,.86,2],
+['XLRE','Real estate',-2.11,.32,.25,7.42,.47,7],
+['XLK','Technology',-2.29,-1.54,-.17,-17.60,.93,1],
+['XLY','Discretionary',-1.32,-3.77,-.23,7.37,.81,4],
+['XLE','Energy',1.95,-.55,-.98,.06,.19,8],
+['XLU','Utilities',-1.68,-2.89,-1.84,7.41,.41,6],
+['XLV','Health care',-.06,-.63,-3.01,8.10,.39,5],
+['XLB','Materials',-.79,-5.38,-3.78,.78,.68,6],
+['XLF','Financials',-1.12,-3.41,-3.80,2.69,.71,4],
+['XLP','Staples',-.55,-2.92,-3.91,9.40,.06,7]]
+const stocks=[
+['VZ','Verizon',.59,9.32,11.39,11.27,-.07,11],['CPRT','Copart',.30,12.24,7.89,24.33,-.08,12],['DGX','Quest Diagnostics',1.14,3.69,6.72,18.39,.29,11],
+['NOC','Northrop Grumman',1.32,5.63,5.96,21.62,.07,9],['DG','Dollar General',.11,4.74,5.44,18.39,.17,9],['MCD','McDonald’s',1.30,6.15,4.62,24.47,.07,10],['CBOE','Cboe',3.15,5.76,4,38.85,-.17,11],['CME','CME Group',1.30,1.56,3.93,22.14,-.07,10],['ADP','ADP',1.68,1.71,3.07,20.38,-.04,10],['HSY','Hershey',2.55,.40,1.54,10.72,-.19,11],['TYL','Tyler Technologies',2.62,1.14,1.54,25.91,-.04,10],['TSN','Tyson Foods',1.74,4.14,.86,27.20,-.34,13],['CAH','Cardinal Health',1.02,5.91,.61,22.11,-.04,10],['MCK','McKesson',.60,4.63,.12,21.60,-.06,9]]
+const get=id=>document.getElementById(id),params=new URLSearchParams(location.search),controls=[...document.querySelectorAll('select')]
+let stock=params.get('set')==='stocks'
+const fmt=v=>(v>0?'+':'')+v.toFixed(2), sign=v=>v>0?'pos':v<0?'neg':''
+function render(){
+ const [days,mode,corr,rank]=controls.map(e=>e.value),k=2+['5','21','30','63'].indexOf(days),spy=[-1.50,-2.12,-1.23,-5.31][k-2],data=stock?stocks:sectors
+ const matches=data.filter(r=>(corr==='all'||r[6]<(corr==='low'?.30:0))&&(mode==='all'||r[k]>spy&&(mode==='ahead'||(mode==='gain'?r[k]>0:r[k]<0))))
+ matches.sort((a,b)=>(rank==='down'?b[7]-a[7]:rank==='corr'?a[6]-b[6]:0)||b[k]-a[k])
+ get('sector').setAttribute('aria-pressed',!stock);get('stock').setAttribute('aria-pressed',stock)
+ get('summary').textContent=matches.length+' of '+data.length+(stock?' stock examples':' sector ETFs')+' shown   ·   SPY '+fmt(spy)+'% over '+days+' sessions'
+ get('ret').textContent=days+'D %';get('empty').hidden=matches.length>0
+ const max=Math.max(...data.map(r=>Math.abs(r[k])))
+ document.querySelector('tbody').innerHTML=matches.map(r=>{
+ const a=r[k],gap=a-spy,w=49*Math.abs(a)/max
+ return '<tr><td>'+r[0]+'<span>'+r[1]+'</span></td><td class="plot '+sign(a)+'"><b class="rail"><i style="width:'+w+'%;left:'+(a<0?50-w:50)+'%"></i></b></td><td class="'+sign(a)+'">'+fmt(a)+'</td><td class="'+sign(gap)+'">'+fmt(gap)+'</td><td>'+r[6].toFixed(2)+'</td><td>'+r[7]+'/16</td></tr>'
+ }).join('')
+ const q=new URLSearchParams();if(stock)q.set('set','stocks');controls.forEach(e=>q.set(e.id,e.value))
+ history.replaceState(null,'',location.pathname+'?'+q+location.hash)
+}
+controls.forEach(e=>{if([...e.options].some(o=>o.value===params.get(e.id)))e.value=params.get(e.id);e.onchange=render})
+get('stock').onclick=()=>{stock=true;render()};get('sector').onclick=()=>{stock=false;render()}
+get('reset').onclick=()=>{stock=false;controls.forEach((e,i)=>e.selectedIndex=i===0?2:0);render()}
+get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);get('copy').textContent='Copied';setTimeout(()=>get('copy').textContent='Copy link',2000)}catch{prompt('Copy your filtered view',location.href)}}
+render()
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0f6d58dfdf749eb83ae8e75100eb65c"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
