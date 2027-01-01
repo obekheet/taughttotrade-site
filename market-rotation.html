@@ -62,16 +62,16 @@ td span{font:14px var(--sans);color:var(--mist);margin-left:12px}tr:hover td{bac
 details p,section p{margin:10px 0}#market{height:550px;margin:18px 0 44px}#empty{text-align:center;padding:26px;max-width:none}
 @media(max-width:840px){.plot{display:none}td span{display:block;margin:4px 0 0;white-space:normal}.controls label{flex:auto}}
 @media(max-width:580px){th,td{font-size:13px;padding:10px 2px}td span{font-size:12px;max-width:88px}th{white-space:normal}main{padding-block:26px}.tabs{width:100%}.tabs button{flex:auto;padding-inline:6px}.controls{gap:8px}.controls label{width:46%}select{padding:7px;font-size:14px}.controls button{flex:auto}.nav{gap:6px}.nav .btn{font-size:12px}.brand{font-size:16px}}
-</style></head><body>
-<header class="topbar"><div class="wrap"><a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav"><a href="/#explainers">Explainers</a><a href="/#scripts">Scripts</a><a class="btn" href="#current">Current charts ↓</a></nav></div></header>
+</style><link rel="stylesheet" href="/research.css"></head><body>
+<header class="topbar"><div class="wrap"><a class="brand" href="/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="/#rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav></div></header>
 <main class="wrap">
 <p class="kicker">Market rotation · Dec 31, 2026</p>
 <h1>What rose <em>while SPY fell?</em></h1>
 <p class="lead">In this historical snapshot, SPY lost 1.23% over 30 trading sessions. Six sectors beat it, but only three made a gain. Try both filters to see the difference.</p>
-<div class="flex"><div class="tabs"><button id="sector">11 sector ETFs</button><button id="stock">14 stock examples</button></div><a href="#source">View original chart ↓</a></div>
+<div class="route"><a href="/research">Recalculate with daily prices →</a><a href="/research#scenario">Test a historical scenario</a><a href="/#heatmap">Current stock heatmap</a></div><div class="flex"><div class="tabs"><button id="sector">11 sector ETFs</button><button id="stock">14 stock examples</button></div><a href="#source">View original chart ↓</a></div>
 <div class="controls">
 <label>Trading sessions<select id="period"><option>5</option><option>21</option><option selected>30</option><option>63</option></select></label>
-<label>Return filter<select id="mode"><option value="all">All returns</option><option value="ahead">Beat SPY</option><option value="gain">Positive &amp; beat SPY</option><option value="less">Lost less than SPY</option></select></label>
+<label>Return filter<select id="mode"><option value="all">All returns</option><option value="ahead">Beat SPY</option><option value="gain">Positive &amp; beat SPY</option><option value="less">Lost less than SPY</option><option value="steady">Gained in all 4 windows</option><option value="red">Up on most SPY down days (30D)</option></select></label>
 <label>60-day correlation<select id="corr"><option value="all">Any</option><option value="low">Below 0.30</option><option value="inverse">Below zero</option></select></label>
 <label>Rank by<select id="rank"><option value="return">Highest return</option><option value="down">Most up days</option><option value="corr">Lowest correlation</option></select></label>
 <button id="reset">Reset</button><button id="copy">Copy link</button></div>
@@ -93,7 +93,7 @@ details p,section p{margin:10px 0}#market{height:550px;margin:18px 0 44px}#empty
 <section id="source"><p class="kicker">Original chart / Dec 31, 2026</p><h2>Where the filter fails</h2><p>Communication services gained 8.23% over 30 sessions. Yet XLC rose on only five of the 16 days SPY fell. A strong month and protection on a bad day are two different questions.</p>
 <figure><a href="https://www.tradingview.com/x/cb3zZ7cv/"><img loading="lazy" src="https://s3.tradingview.com/snapshots/c/cb3zZ7cv.png" alt="TradingView screenshot showing XLC, XLI and XLRE above zero over 30 sessions"></a><figcaption>Chart by <a href="https://www.tradingview.com/x/cb3zZ7cv/">TradingView · Open full-size snapshot ↗</a> &nbsp; / &nbsp; Taught to Trade’s Market Rotation vs SPY indicator</figcaption></figure>
 <p>These are selected historical examples. The screen measures past behavior and cannot establish future returns or independence from the market. Educational use only.</p></section>
-<footer><a href="/">Taught to Trade</a> &nbsp; / &nbsp; <a href="/#scripts">Free scripts</a> &nbsp; / &nbsp; <a href="/repaint-checker">Repaint checker</a></footer></main>
+<div class="route"><a href="/repaint-checker">Check Pine code free</a><a href="/fix">Fix a compilation error · $29</a><a href="/audit">Request a code audit · from $49</a><a href="/#letter">Sample the $19/month letter</a></div><p><a href="/signup">Get free research by email →</a></p><footer><a href="/">Taught to Trade</a> &nbsp; / &nbsp; <a href="/#scripts">Free scripts</a> &nbsp; / &nbsp; <a href="/repaint-checker">Repaint checker</a></footer></main>
 <script>
 const sectors=[
 ['XLC','Communication',-2.32,2.73,8.23,3.62,.69,5],
@@ -115,7 +115,7 @@ let stock=params.get('set')==='stocks'
 const fmt=v=>(v>0?'+':'')+v.toFixed(2), sign=v=>v>0?'pos':v<0?'neg':''
 function render(){
  const [days,mode,corr,rank]=controls.map(e=>e.value),k=2+['5','21','30','63'].indexOf(days),spy=[-1.50,-2.12,-1.23,-5.31][k-2],data=stock?stocks:sectors
- const matches=data.filter(r=>(corr==='all'||r[6]<(corr==='low'?.30:0))&&(mode==='all'||r[k]>spy&&(mode==='ahead'||(mode==='gain'?r[k]>0:r[k]<0))))
+ const matches=data.filter(r=>(corr==='all'||r[6]<(corr==='low'?.30:0))&&(mode==='all'||(mode==='steady'?r.slice(2,6).every(x=>x>0):mode==='red'?r[7]>8:r[k]>spy&&(mode==='ahead'||(mode==='gain'?r[k]>0:r[k]<0)))))
  matches.sort((a,b)=>(rank==='down'?b[7]-a[7]:rank==='corr'?a[6]-b[6]:0)||b[k]-a[k])
  get('sector').setAttribute('aria-pressed',!stock);get('stock').setAttribute('aria-pressed',stock)
  get('summary').textContent=matches.length+' of '+data.length+(stock?' stock examples':' sector ETFs')+' shown   ·   SPY '+fmt(spy)+'% over '+days+' sessions'

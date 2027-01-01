@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://taughttotrade.com/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://taughttotrade.com/vwap</loc>
@@ -325,4 +325,9 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url><loc>https://taughttotrade.com/market-rotation</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://taughttotrade.com/research</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://taughttotrade.com/indicator-lab</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://taughttotrade.com/calculators</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://taughttotrade.com/indicators</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://taughttotrade.com/signup</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
