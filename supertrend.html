@@ -69,13 +69,14 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .article .also-explained a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
 .article .also-explained a:hover{color:#8bb0ff}
 </style>
-<link rel="stylesheet" href="/research.css"></head>
+<link rel="stylesheet" href="/research.css"><style id="ab-css">html.ab-a .ab-b{display:none!important}.article .ab-fix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-14px 0 30px}.article .ab-fix .button{min-height:44px}.article .ab-fix span{font-size:.92rem;color:var(--dim)}.article .ab-related{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}.article .ab-related p{margin:0 0 10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.article .ab-related ul{margin:0;padding-left:1.1em}.article .ab-related li{margin:0 0 6px}@media(max-width:520px){.article .ab-fix .button{width:100%}}</style><script src="/ab.js"></script></head>
 <body>
 
 <header class="topbar"><div class="wrap"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav></div></header>
 <main id="top" class="article-page"><article class="article">
 <p class="kicker"><a href="/indicators">Explainers</a> / Supertrend</p>
 <h1>What Supertrend actually computes</h1>
+<p class="ab-b ab-fix"><a class="button" href="/fix">Fix my script · $29</a><span>Script will not compile? Sent back compiling on Pine v6 within 24 hours, refunded if it does not.</span></p>
 <p>Supertrend takes two settings, an ATR length (commonly 10) and a multiplier (commonly 3), and from those every line and every colour change on the chart is fully determined. That makes it unusually honest as indicators go: you can compute it by hand. It also means the settings are the whole story, which is why "best settings" is the question people ask most.</p>
 <h2>The rule</h2>
 <p>On every bar:</p>
@@ -105,6 +106,7 @@ lower = mid - multiplier x ATR</code></pre>
 </ul>
 <h2>The Teardown Letter</h2>
 <p>The monthly Teardown Letter takes one popular indicator apart per issue in the same way: what it computes, what follows from the arithmetic, and where it misleads. Issues so far: RSI, MACD, order blocks, Fibonacci and Supertrend. New subscribers get every past issue.</p>
+<nav class="ab-b ab-related" aria-label="Related teardowns"><p>Related teardowns</p><ul><li><a href="/pivot-point-supertrend">Pivot Point SuperTrend</a></li><li><a href="/ut-bot-alerts">UT Bot Alerts</a></li><li><a href="/chandelier-exit">Chandelier Exit</a></li><li><a href="/hull-suite">Hull Suite</a></li><li><a href="/range-filter">Range Filter</a></li><li><a href="/twin-range-filter">Twin Range Filter</a></li><li><a href="/halftrend">HalfTrend</a></li><li><a href="/ssl-hybrid">SSL Hybrid</a></li></ul></nav>
 <p class="also-explained"><a href="/repainting">Repainting</a> · <a href="/repaint-checker">Check code</a> · <a href="/market-rotation">Sector rotation</a> · <a href="/indicators">All guides</a></p>
 <div class="audit-offer next-step">
 <h2>Next steps</h2>

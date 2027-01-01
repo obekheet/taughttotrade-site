@@ -69,13 +69,14 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .article .also-explained a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
 .article .also-explained a:hover{color:#8bb0ff}
 </style>
-<link rel="stylesheet" href="/research.css"></head>
+<link rel="stylesheet" href="/research.css"><style id="ab-css">html.ab-a .ab-b{display:none!important}.article .ab-fix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-14px 0 30px}.article .ab-fix .button{min-height:44px}.article .ab-fix span{font-size:.92rem;color:var(--dim)}.article .ab-related{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}.article .ab-related p{margin:0 0 10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.article .ab-related ul{margin:0;padding-left:1.1em}.article .ab-related li{margin:0 0 6px}@media(max-width:520px){.article .ab-fix .button{width:100%}}</style><script src="/ab.js"></script></head>
 <body>
 
 <header class="topbar"><div class="wrap"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav></div></header>
 <main id="top" class="article-page"><article class="article">
 <p class="kicker"><a href="/indicators">Explainers</a> / Is TradingView backtesting accurate?</p>
 <h1>Is TradingView backtesting accurate?</h1>
+<p class="ab-b ab-fix"><a class="button" href="/fix">Fix my script · $29</a><span>Script will not compile? Sent back compiling on Pine v6 within 24 hours, refunded if it does not.</span></p>
 <p>TradingView's Strategy Tester does what it says it does: it replays your strategy over past bars and fills orders by a fixed set of rules. The arithmetic is not the problem. <strong>The problem is the assumptions</strong>, most of which are set by whoever wrote the strategy, and several of which are generous by default.</p>
 <p>So the honest answer is: <strong>a TradingView backtest is as accurate as its settings.</strong> Here is what the tester assumes, and a six-step check you can run on any strategy.</p>
 <h2>How the Strategy Tester fills an order</h2>
@@ -93,6 +94,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 <h2>Where it fails</h2>
 <ul><li><strong>Real fills depend on liquidity and your broker</strong>, which no backtest models: partial fills, queue position, spreads that widen at the open and on news.</li><li><strong>Bar Magnifier is still bars</strong>, just smaller ones. It reduces the intrabar guess; it does not remove it.</li><li><strong>Settings differ by plan and change over time.</strong> We describe the tester as documented on the date above; check your own Properties tab.</li><li><strong>An honest backtest of a weak idea is still a weak idea.</strong> Accuracy and usefulness are different questions.</li></ul>
 <p><em>Educational content only. Not financial advice. Nothing here is a recommendation to buy or sell anything.</em></p>
+<nav class="ab-b ab-related" aria-label="Related teardowns"><p>Related teardowns</p><ul><li><a href="/repainting">What is repainting on TradingView?</a></li><li><a href="/tradingview-script-selling-terms">TradingView script selling terms</a></li><li><a href="/pine-script-validator">My Pine Script is valid. What did the validator actually check?</a></li><li><a href="/tradingview-access-api">TradingView&#x27;s Access API for invite-only scripts</a></li><li><a href="/pine-script-errors">Pine Script errors</a></li><li><a href="/ai-pine-script-checks">Did ChatGPT or Claude write your Pine Script? Nine checks before you trust the backtest</a></li><li><a href="/pine-script-v5-to-v6">Pine Script v5 to v6</a></li><li><a href="/supertrend">Supertrend</a></li></ul></nav>
 <p class="also-explained"><a href="/repainting">Repainting</a> · <a href="/repaint-checker">Check code</a> · <a href="/market-rotation">Sector rotation</a> · <a href="/indicators">All guides</a></p>
 <div class="audit-offer next-step">
 <h2>Next steps</h2>

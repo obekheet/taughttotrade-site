@@ -69,13 +69,14 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .article .also-explained a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
 .article .also-explained a:hover{color:#8bb0ff}
 </style>
-<link rel="stylesheet" href="/research.css"></head>
+<link rel="stylesheet" href="/research.css"><style id="ab-css">html.ab-a .ab-b{display:none!important}.article .ab-fix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-14px 0 30px}.article .ab-fix .button{min-height:44px}.article .ab-fix span{font-size:.92rem;color:var(--dim)}.article .ab-related{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}.article .ab-related p{margin:0 0 10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.article .ab-related ul{margin:0;padding-left:1.1em}.article .ab-related li{margin:0 0 6px}@media(max-width:520px){.article .ab-fix .button{width:100%}}</style><script src="/ab.js"></script></head>
 <body>
 
 <header class="topbar"><div class="wrap"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav></div></header>
 <main id="top" class="article-page"><article class="article">
 <p class="kicker"><a href="/indicators">Explainers</a> / WaveTrend Oscillator</p>
 <h1>WaveTrend Oscillator, explained from its source</h1>
+<p class="ab-b ab-fix"><a class="button" href="/fix">Fix my script · $29</a><span>Script will not compile? Sent back compiling on Pine v6 within 24 hours, refunded if it does not.</span></p>
 <p>LazyBear's WaveTrend Oscillator is one of the most-boosted free indicators on TradingView, and dozens of popular scripts are built on top of it. It draws two wavy lines between overbought and oversold bands, and people trade the crosses. This page explains it from the published source code. The short version: <strong>WaveTrend is, in effect, a smoothed Commodity Channel Index.</strong></p>
 <h2>The formula</h2>
 <p>Everything starts from the typical price, the average of high, low and close.</p>
@@ -106,6 +107,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 <ul><li><strong>Trends.</strong> In a strong trend the line can sit beyond 60 for a long time. "Overbought" is not a reason for a trend to end.</li><li><strong>Noise.</strong> Crosses happen about every 7 bars even on random data. Most of them mean nothing.</li><li><strong>Lag.</strong> Three layers of averaging (10, 21 and 4 bars) mean turns show up after price has already turned.</li><li><strong>The live bar.</strong> Crosses and bar colours can appear and disappear before the bar closes.</li><li><strong>It is a description, not a forecast.</strong> It tells you where price sits relative to its own recent average. It does not tell you what happens next.</li></ul>
 <h2>Also explained</h2>
 <p><em>Educational content only. Not financial advice. Nothing here is a recommendation to buy or sell anything. Original script by LazyBear on TradingView; this page explains its published source and quotes no code.</em></p>
+<nav class="ab-b ab-related" aria-label="Related teardowns"><p>Related teardowns</p><ul><li><a href="/wavetrend-oscillator-lazybear">WaveTrend Oscillator [WT] by LazyBear</a></li><li><a href="/wavetrend-with-crosses-lazybear">WaveTrend with Crosses [LazyBear]</a></li><li><a href="/decisionpoint-price-momentum-oscillator-lazybear">DecisionPoint Price Momentum Oscillator [LazyBear]</a></li><li><a href="/rsi">RSI</a></li><li><a href="/squeeze-momentum">Squeeze Momentum</a></li><li><a href="/qqe-mod">QQE MOD</a></li><li><a href="/cm-macd-mtf">CM MacD Ultimate MTF</a></li><li><a href="/adx-and-di">ADX and DI</a></li></ul></nav>
 <p class="also-explained"><a href="/repainting">Repainting</a> · <a href="/repaint-checker">Check code</a> · <a href="/market-rotation">Sector rotation</a> · <a href="/indicators">All guides</a></p>
 <div class="audit-offer next-step">
 <h2>Next steps</h2>

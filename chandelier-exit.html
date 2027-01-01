@@ -69,13 +69,14 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .article .also-explained a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
 .article .also-explained a:hover{color:#8bb0ff}
 </style>
-<link rel="stylesheet" href="/research.css"></head>
+<link rel="stylesheet" href="/research.css"><style id="ab-css">html.ab-a .ab-b{display:none!important}.article .ab-fix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-14px 0 30px}.article .ab-fix .button{min-height:44px}.article .ab-fix span{font-size:.92rem;color:var(--dim)}.article .ab-related{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}.article .ab-related p{margin:0 0 10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.article .ab-related ul{margin:0;padding-left:1.1em}.article .ab-related li{margin:0 0 6px}@media(max-width:520px){.article .ab-fix .button{width:100%}}</style><script src="/ab.js"></script></head>
 <body>
 
 <header class="topbar"><div class="wrap"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav></div></header>
 <main id="top" class="article-page"><article class="article">
 <p class="kicker"><a href="/indicators">Explainers</a> / Chandelier Exit</p>
 <h1>Chandelier Exit by everget, explained from its source</h1>
+<p class="ab-b ab-fix"><a class="button" href="/fix">Fix my script · $29</a><span>Script will not compile? Sent back compiling on Pine v6 within 24 hours, refunded if it does not.</span></p>
 <p>The Chandelier Exit by everget is one of the most-used free indicators on TradingView, with about a million views. It draws a trailing stop line under price in an uptrend and over price in a downtrend, and flips between the two. This page explains it from the published source code, including one default most formula pages get wrong: <strong>out of the box it hangs the stop from the highest close, not the highest high.</strong></p>
 <h2>The formula</h2>
 <p>Two lines are calculated on every bar. Only one is drawn at a time.</p>
@@ -108,6 +109,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 <ul><li><strong>Sideways markets.</strong> When price chops around a flat range, the close crosses the stop back and forth and the line flips again and again.</li><li><strong>Gaps.</strong> The stop is checked on the close. A gap through it means the exit you would actually get is wherever the market opens, not the line.</li><li><strong>A spike lingers.</strong> One extreme bar sets the anchor for the next 22 bars, even after price has moved on.</li><li><strong>The live bar.</strong> Labels can appear and disappear before the bar closes.</li><li><strong>It is a stop rule, not a forecast.</strong> A flip says price moved a set distance from its recent extreme. It does not say where price goes next.</li></ul>
 <h2>Also explained</h2>
 <p><em>Educational content only. Not financial advice. Nothing here is a recommendation to buy or sell anything. Original script by everget on TradingView (GPL-3.0); this page explains its published source and quotes no code.</em></p>
+<nav class="ab-b ab-related" aria-label="Related teardowns"><p>Related teardowns</p><ul><li><a href="/supertrend">Supertrend</a></li><li><a href="/ut-bot-alerts">UT Bot Alerts</a></li><li><a href="/hull-suite">Hull Suite</a></li><li><a href="/range-filter">Range Filter</a></li><li><a href="/twin-range-filter">Twin Range Filter</a></li><li><a href="/halftrend">HalfTrend</a></li><li><a href="/ssl-hybrid">SSL Hybrid</a></li><li><a href="/pivot-point-supertrend">Pivot Point SuperTrend</a></li></ul></nav>
 <p class="also-explained"><a href="/repainting">Repainting</a> · <a href="/repaint-checker">Check code</a> · <a href="/market-rotation">Sector rotation</a> · <a href="/indicators">All guides</a></p>
 <div class="audit-offer next-step">
 <h2>Next steps</h2>

@@ -69,13 +69,14 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 .article .also-explained a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
 .article .also-explained a:hover{color:#8bb0ff}
 </style>
-<link rel="stylesheet" href="/research.css"></head>
+<link rel="stylesheet" href="/research.css"><style id="ab-css">html.ab-a .ab-b{display:none!important}.article .ab-fix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-14px 0 30px}.article .ab-fix .button{min-height:44px}.article .ab-fix span{font-size:.92rem;color:var(--dim)}.article .ab-related{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}.article .ab-related p{margin:0 0 10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.article .ab-related ul{margin:0;padding-left:1.1em}.article .ab-related li{margin:0 0 6px}@media(max-width:520px){.article .ab-fix .button{width:100%}}</style><script src="/ab.js"></script></head>
 <body>
 
 <header class="topbar"><div class="wrap"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav></div></header>
 <main id="top" class="article-page"><article class="article">
 <p class="kicker"><a href="/indicators">Explainers</a> / Nadaraya-Watson Envelope</p>
 <h1>Nadaraya-Watson Envelope explained: settings and repainting</h1>
+<p class="ab-b ab-fix"><a class="button" href="/fix">Fix my script · $29</a><span>Script will not compile? Sent back compiling on Pine v6 within 24 hours, refunded if it does not.</span></p>
 <p>The Nadaraya-Watson Envelope on TradingView is LuxAlgo's open-source script, one of the most-boosted indicators on the platform. It draws a smooth curve through price with a band above and below, and triangles where price pokes outside the band. This page explains what it calculates, from the published code, and answers the question its audience keeps asking: does it repaint?</p>
 <p><strong>Short answer: in its default setting, yes, by design.</strong> The script has a second mode that does not repaint on closed bars, and it looks noticeably different.</p>
 <h2>What "8, 3, close" means</h2>
@@ -98,6 +99,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56
 <h2>Does the Nadaraya-Watson Envelope repaint?</h2>
 <p>Default settings: yes. Each historical point averages bars that came after it, and the curve and triangles are redrawn as new bars arrive. With <strong>Repainting Smoothing</strong> off: no, not on closed bars. It becomes a lagging, causal moving average with bands, and only the live bar moves. Other authors publish their own non-repainting kernel versions; check any of them the same way, by asking whether a past value uses bars that came after it.</p>
 <p><em>Educational content only. Not investment advice, and not a recommendation to trade. Indicators describe past prices; none of them predicts the next one.</em></p>
+<nav class="ab-b ab-related" aria-label="Related teardowns"><p>Related teardowns</p><ul><li><a href="/lorentzian-classification">Lorentzian Classification</a></li><li><a href="/supertrend-ai-clustering">SuperTrend AI (Clustering)</a></li><li><a href="/machine-learning-adaptive-supertrend">Machine Learning Adaptive SuperTrend</a></li><li><a href="/supertrend">Supertrend</a></li><li><a href="/ut-bot-alerts">UT Bot Alerts</a></li><li><a href="/chandelier-exit">Chandelier Exit</a></li><li><a href="/hull-suite">Hull Suite</a></li><li><a href="/range-filter">Range Filter</a></li></ul></nav>
 <p class="also-explained"><a href="/repainting">Repainting</a> · <a href="/repaint-checker">Check code</a> · <a href="/market-rotation">Sector rotation</a> · <a href="/indicators">All guides</a></p>
 <div class="audit-offer next-step">
 <h2>Next steps</h2>
