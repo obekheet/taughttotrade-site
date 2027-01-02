@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1526">
+<meta name="description" content="How CM Stochastic POP Method 2 by ChrisMoody works, from its published code: a smoothed 14-bar stochastic with lines at 55 and 45, why the no-trade band is so thin, how long the colours last on random prices, and what the live bar does.">
+<link rel="canonical" href="https://taughttotrade.com/cm-stochastic-pop-method-2-chrismoody">
+<title>CM Stochastic POP Method 2 [ChrisMoody] explained from the source: the 55/45 lines, the colours, and where it fails | Taught to Trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#0e1526;--ink-2:#0a0f1c;--panel:#141e33;--paper:#f5f2ea;--mist:#bdc5d5;--dim:#8b95a8;--blue:#2f6fed;--blue-soft:#8fb0ff;--amber:#e8a13c;--line:rgba(245,242,234,.12);--line-strong:rgba(245,242,234,.28);--max:1180px;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-weight:300;letter-spacing:-.025em;text-wrap:balance}
+.wrap{width:100%;max-width:calc(var(--max) + 64px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:768px){.wrap{padding-left:32px;padding-right:32px}}
+.kicker,.nav a,.btn,.button,.textlink{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.kicker{color:var(--dim);margin:0 0 18px}.kicker a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line-strong)}.kicker a:hover{color:var(--paper)}
+.announce{margin:0;border-bottom:1px solid var(--line);text-align:center;font:500 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding:10px 16px}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(14,21,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{text-decoration:none;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font:400 .66rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.nav{display:flex;align-items:center;gap:22px}.nav a{text-decoration:none;color:var(--mist)}.nav a:hover{color:var(--paper)}
+@media(max-width:700px){.nav a:not(.btn):not(.nav-prices){display:none}.nav{gap:16px}}@media(max-width:520px){.brand small,.btn-long{display:none}}@media(max-width:420px){.nav .btn{padding:0 12px}}
+.btn,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid var(--line-strong);border-radius:2px;text-decoration:none;color:var(--paper);background:transparent;cursor:pointer;text-align:center}
+.btn:hover,.button:hover{border-color:var(--paper)}
+.btn.primary,.button:not(.secondary){background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover,.button:not(.secondary):hover{background:#3f7cf5}
+.textlink{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:3px;white-space:nowrap}.textlink:hover{border-color:var(--paper)}
+.ticks{height:16px;border-bottom:1px solid var(--line-strong);background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 100%) left bottom/calc(100% / 12) 14px repeat-x,repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%) left bottom/calc(100% / 60) 6px repeat-x}
+footer{background:var(--ink-2);border-top:1px solid var(--line);padding-block:56px 32px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.foot-top .tag{margin:0;font-size:clamp(1.4rem,1.1rem + 1.2vw,2.2rem);font-weight:300;letter-spacing:-.02em}.foot-top .tag em{font-style:normal;color:var(--blue-soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding-block:34px}
+@media(min-width:900px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cols h3{font:500 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.cols a{text-decoration:none;color:var(--mist);font-size:.94rem}.cols a:hover{color:var(--paper)}
+.legal{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:400 .72rem/1.6 var(--mono);color:var(--dim)}.legal p{margin:0;max-width:80ch}
+@media(max-width:640px){.hide-sm{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style>
+<style>
+.article-page{padding-block:clamp(56px,8vw,104px)}
+.article{width:100%;max-width:calc(720px + 2 * 16px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.article h1{font-size:clamp(2.4rem,1.7rem + 3vw,4.2rem);line-height:1.04;margin:0 0 34px}
+.article h2{font-size:clamp(1.5rem,1.25rem + 1vw,2.1rem);line-height:1.15;margin:64px 0 18px;padding-top:22px;border-top:1px solid var(--line)}
+.article h3{font-size:1.3rem;margin:36px 0 12px}
+.article p,.article li{color:var(--mist);font-size:1.03rem;line-height:1.8}
+.article p{margin:0 0 22px}.article strong{color:var(--paper);font-weight:600}
+.article a{color:var(--blue-soft)}
+.article ul,.article ol{margin:0 0 28px;padding-left:1.3rem}.article li{margin:0 0 10px;padding-left:4px}
+.article pre{margin:24px 0 30px;padding:18px 20px;overflow-x:auto;border:1px solid var(--line);background:var(--panel);color:var(--paper);font:400 .9rem/1.7 var(--mono);white-space:pre-wrap}
+.article code{font-family:var(--mono);font-size:.92em}
+.article .table-wrap{overflow-x:auto;margin:24px 0 30px}
+.article table{width:100%;border-collapse:collapse;font-size:.94rem}
+.article th,.article td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mist)}
+.article thead th{font:500 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom-color:var(--line-strong)}
+.article .disclaimer{margin-top:46px;color:var(--dim);font-size:.88rem}
+.article-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:34px}
+.article-actions .back{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:3px}
+.article-actions .back:hover{border-color:var(--paper)}
+@media(max-width:520px){.article h2{margin-top:52px}.article-actions .button{width:100%}}
+</style>
+<style>
+.article .also-explained{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}
+.article .also-explained a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.article .also-explained a:hover{color:#8bb0ff}
+</style>
+<link rel="stylesheet" href="/research.css"><style id="ab-css">html.ab-a .ab-b{display:none!important}.article .ab-fix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-14px 0 30px}.article .ab-fix .button{min-height:44px}.article .ab-fix span{font-size:.92rem;color:var(--dim)}.article .ab-related{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}.article .ab-related p{margin:0 0 10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.article .ab-related ul{margin:0;padding-left:1.1em}.article .ab-related li{margin:0 0 6px}@media(max-width:520px){.article .ab-fix .button{width:100%}}</style><script src="/ab.js"></script></head>
+<body>
+
+<header class="topbar"><div class="wrap"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><nav class="nav" aria-label="Primary"><a href="/market-rotation">Markets</a><a href="/research">Screeners</a><a href="/indicator-lab">Replay</a><a href="/indicators">Library</a><a class="nav-prices" href="/#prices">Services</a><a class="btn primary" href="/#letter">Letter</a></nav></div></header>
+<main id="top" class="article-page"><article class="article">
+<p class="kicker"><a href="/indicators">Explainers</a> / CM Stochastic POP Method 2 [ChrisMoody]</p>
+<h1>CM Stochastic POP Method 2 [ChrisMoody], explained from the source</h1>
+<p class="ab-b ab-fix"><a class="button" href="/fix">Fix my script · $29</a><span>Script will not compile? Sent back compiling on Pine v6 within 24 hours, refunded if it does not.</span></p>
+<p>CM Stochastic POP Method 2 by ChrisMoody is an open-source TradingView script with about 11,000 boosts. The code credits Jake Bernstein as the original creator of the idea. It draws one stochastic line in a pane with two thick lines at 55 and 45 and three shaded bands: green above 55, blue between, red below 45. This page reads the published code, writes out the formula, tests it on invented prices, and ends with where it fails. It does not say whether the indicator makes money, and it gives no trades.</p>
+<h2>The short version</h2>
+<p>The line is a 14-bar stochastic %K, smoothed by a 5-bar simple average. It is green at or above 55, red at or below 45, and blue in between. The input names call 55 the "Buy Entry/Exit Line" and 45 the "Sell Entry/Exit Line", so the idea is to read strength above the midline, not "overbought".</p>
+<p>The catch is the width of the middle band. Because 45 and 55 sit so close to 50, the line spends very little time in blue: on trendless random prices it was blue on 8% of bars and green or red on the other 92%. And green and red stretches lasted a median 11 bars on prices with no trend in them.</p>
+<h2>Step 1: the formula</h2>
+<p><code>k = sma(stoch(close, high, low, 14), 5)</code></p>
+<p><code>stoch = 100 x (close - lowest low of 14 bars) / (highest high of 14 bars - lowest low of 14 bars)</code></p>
+<p><code>color = k &gt;= 55 ? green : k &lt;= 45 ? red : blue</code></p>
+<p>So the line says where the close sits inside the last 14 bars' range, averaged over 5 bars. 100 means "closing at the top of the range", 0 "at the bottom". There is no %D signal line.</p>
+<p>The inputs are the stochastic length (14), the smoothing (5), the upper line (55, minimum 50), the lower line (45, maximum 50) and a tick box that colours the price bars. That box is off by default, so out of the box the price bars are not coloured at all; only the pane line is.</p>
+<h2>Step 2: what the colours mean</h2>
+<p>Green means the smoothed close has been in the upper 45% of its recent range; red, in the lower 45%. Blue is the thin slice in the middle. On invented prices:</p>
+<div class="table-wrap"><table><thead><tr><th>Prices</th><th>Green</th><th>Blue</th><th>Red</th></tr></thead><tbody><tr><td>Random walk, no trend</td><td>46.1%</td><td>8.0%</td><td>45.9%</td></tr><tr><td>Random walk, small upward drift</td><td>73.4%</td><td>6.3%</td><td>20.3%</td></tr><tr><td>Random walk, strong upward drift</td><td>95.1%</td><td>1.7%</td><td>3.2%</td></tr><tr><td>Smooth wave, 10-bar period</td><td>40%</td><td>20%</td><td>40%</td></tr><tr><td>Smooth wave, 20-bar period</td><td>50%</td><td>0%</td><td>50%</td></tr></tbody></table></div>
+<p>The colour share does move with trend, because a rising market keeps closing near the top of its range. But the thin blue band means the script almost always shows a side. On a smooth 20-bar wave it went straight from green to red and back without a single blue bar.</p>
+<h2>Step 3: how long the colours last</h2>
+<p>On the trendless random walk (20,000 bars):</p>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Green runs: median length / share of 10 bars or more</td><td>11 bars / 56%</td></tr><tr><td>Red runs: median length / share of 10 bars or more</td><td>11 bars / 56%</td></tr><tr><td>Blue runs: median length</td><td>1 bar</td></tr><tr><td>Green starts that came straight from red, with no blue bar</td><td>19%</td></tr><tr><td>Green starts that left green within 3 bars</td><td>12%</td></tr><tr><td>Green starts followed by red within 10 bars</td><td>38%</td></tr></tbody></table></div>
+<p>Long green and red stretches are what a smoothed stochastic does on random prices. A run of 11 green bars is the typical case with no trend at all, so it is not evidence of a trend by itself.</p>
+<h2>What we measured</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Colour turns green after a V-shaped low</td><td>8 bars later (2 of them from the 5-bar smoothing)</td></tr><tr><td>Same path at price 100 and price 50,000</td><td>identical line (the stochastic has no price units)</td></tr><tr><td>Colour changes per bar, no trend / small drift / strong drift</td><td>12.1% / 9.8% / 2.5%</td></tr><tr><td>Live bars whose colour was different at some tick before the close</td><td>8.5%</td></tr></tbody></table></div>
+<h2>The live bar</h2>
+<p>The script uses the close, high and low of the live bar, so the line moves with every tick, and a new high or low also stretches the 14-bar range. In our tick test 8.5% of live bars showed a colour at some point that differed from their colour at the close, against 11.8% of bars whose colour actually changed at the close. History does not repaint; the last bar can.</p>
+<h2>Where it fails</h2>
+<ul><li><strong>The no-trade band is thin.</strong> Lines at 55 and 45 leave a band 10 points wide around 50. On trendless prices the line was blue on 8% of bars, and on a smooth 20-bar wave on none. The script almost always shows green or red.</li><li><strong>Long colours on random prices.</strong> Green and red runs lasted a median 11 bars, and 56% lasted 10 bars or more, with no trend in the data.</li><li><strong>Colour can skip the middle.</strong> 19% of green starts came straight from red in one bar, and 38% of green starts turned red within 10 bars.</li><li><strong>Late at turns.</strong> After a clean V-shaped low the line turned green 8 bars later; the 5-bar smoothing adds 2 of them.</li><li><strong>Bar colours are off by default.</strong> The price-bar colouring needs the tick box; without it only the pane line changes colour.</li><li><strong>The live bar can change.</strong> 8.5% of live bars showed another colour before the close in our test; judge closed bars.</li><li><strong>No alerts.</strong> Nothing in the code can notify you when the line crosses 55 or 45.</li><li><strong>Fixed range length.</strong> 14 bars on a 1-minute chart and on a daily chart are very different windows; the script does not adjust.</li><li><strong>Old Pine.</strong> No version line, so Pine v1 or v2. A copy into v6 needs <code>//@version=6</code>, <code>indicator()</code> for <code>study()</code>, <code>ta.stoch()</code> and <code>ta.sma()</code>, <code>color.green</code> style colours, and <code>color.new()</code> in place of <code>transp</code>.</li></ul>
+<p><em>Educational only. Not financial advice. Nothing here is a recommendation to buy or sell anything. The CM Stochastic POP Method 2 script is published by ChrisMoody on TradingView. This page describes the published open-source code in our own words and is not affiliated with ChrisMoody, Jake Bernstein or TradingView. Simulation figures come from synthetic prices and say nothing about how the script behaves on any market.</em></p>
+<nav class="ab-b ab-related" aria-label="Related teardowns"><p>Related teardowns</p><ul><li><a href="/cm-rsi-2-strategy-lower-chrismoody">CM RSI-2 Strategy Lower Indicator by ChrisMoody</a></li><li><a href="/cm-stochastic-mtf-chrismoody">CM Stochastic Multi-TimeFrame by ChrisMoody</a></li><li><a href="/williams-vix-fix">CM_Williams_Vix_Fix by ChrisMoody</a></li><li><a href="/cm-ultimate-rsi-mtf-chrismoody">CM_Ultimate RSI Multi Time Frame by ChrisMoody</a></li><li><a href="/cm-macd-mtf">CM MacD Ultimate MTF</a></li><li><a href="/rsi">RSI</a></li><li><a href="/squeeze-momentum">Squeeze Momentum</a></li><li><a href="/wavetrend">WaveTrend Oscillator</a></li></ul></nav>
+<p class="also-explained"><a href="/repainting">Repainting</a> · <a href="/repaint-checker">Check code</a> · <a href="/market-rotation">Sector rotation</a> · <a href="/indicators">All guides</a></p>
+<div class="audit-offer next-step">
+<h2>Next steps</h2>
+<ul><li><strong>Check your own script.</strong> Paste its source into the free <a href="/repaint-checker">repaint checker</a>. It runs in your browser and flags known patterns.</li><li><strong>Script will not compile?</strong> Hit an error while changing a script like this one, or an AI-written script that throws errors? A <a href="/fix">$29 Pine Script fix</a> sends it back compiling on Pine v6 within 24 hours, refunded if it does not compile on your chart. Compiling is not being right: the logic still runs as written. For a report on where a script repaints or its backtest flatters it, see the <a href="/audit">Pine Script Audit</a> ($49, or $149 with fixed code).</li></ul>
+</div>
+<section class="tt-signup" aria-labelledby="tt-signup-h">
+<style>
+.tt-signup{margin:40px 0 8px;padding:22px 20px;border:1px solid rgba(91,141,239,.35);border-radius:12px;background:rgba(91,141,239,.06)}
+.tt-signup h2{margin:0 0 8px;font-size:1.25rem}
+.tt-signup p{margin:0 0 12px}
+.tt-signup-form{display:flex;gap:8px;flex-wrap:wrap}
+.tt-signup-form input{flex:1 1 220px;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;font:inherit}
+.tt-signup-form button{min-height:44px;padding:10px 18px;border:0;border-radius:8px;background:#2F6FED;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.tt-signup-note{font-size:.85rem;opacity:.75;margin-top:10px}
+.tt-signup a{color:#8fb0ff}
+.tt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<h2 id="tt-signup-h">Get the next teardown by email</h2>
+<p>One short email when a new teardown or free tool goes live, about twice a month. No signals, no hype. Unsubscribe in one click.</p>
+<form class="tt-signup-form" action="https://app.kit.com/forms/10025491/subscriptions" method="post">
+<label class="tt-sr" for="tt-email">Email address</label>
+<input id="tt-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+<button type="submit">Sign up free</button>
+</form>
+<p class="tt-signup-done" hidden>Almost done. Check your inbox and click the confirmation link.</p>
+<p class="tt-signup-note">Sent with Kit. Your address is used only for these emails. <a href="/privacy">Privacy</a></p>
+<script>
+(function(){var s=document.currentScript.parentNode,f=s.querySelector('form'),d=s.querySelector('.tt-signup-done');
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;
+fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'}).then(function(){f.hidden=true;d.hidden=false;var u=location.pathname+location.search+location.hash;try{history[window.navigation?'replaceState':'pushState'](history.state,'',location.pathname.replace(/\/$/,'')+'/signup');history.replaceState(history.state,'',u);}catch(e){}}).catch(function(){f.submit();});});})();
+</script>
+</section>
+<div class="article-actions"><a class="button" href="https://taughttotrade.gumroad.com/l/integrity-checklist?utm_source=site&amp;utm_medium=nextstep&amp;utm_campaign=cm-stochastic-pop-method-2-chrismoody" target="_blank" rel="nofollow noopener">Before you trust its backtest: the Integrity Checklist, $19 one-off</a><a class="back" href="https://taughttotrade.com/">Back to Taught to Trade</a><p style="flex-basis:100%;margin:0;font-size:.9rem;color:var(--muted,inherit)">No TradingView account yet? <a href="https://www.tradingview.com/?aff_id=1173690" target="_blank" rel="sponsored noopener">This affiliate link</a> gives you a $15 coupon toward a paid plan, and we earn a commission if you buy one. The free plan is enough to follow this page.</p></div>
+</article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="https://taughttotrade.com/">Taught to Trade<small>Systems over signals.</small></a><p class="tag">No buy or sell signals, ever.</p></div>
+<div class="ticks" aria-hidden="true"></div>
+<div class="cols">
+<div><h3>Read</h3><ul><li><a href="/repaint-checker">Repaint checker</a></li><li><a href="/repainting">What is repainting?</a></li><li><a href="/tradingview-backtest-accuracy">Is backtesting accurate?</a></li><li><a href="/indicators">All explainers</a></li></ul></div>
+<div><h3>Scripts</h3><ul><li><a href="https://www.tradingview.com/u/taughttotrade/" target="_blank" rel="noopener">On TradingView</a></li><li><a href="https://github.com/obekheet/pine-script-indicators" target="_blank" rel="noopener">Code on GitHub</a></li><li><a href="/indicators#scripts">All scripts</a></li></ul></div>
+<div><h3>Shop</h3><ul><li><a href="https://taughttotrade.gumroad.com/l/otnor?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=cm-stochastic-pop-method-2-chrismoody" target="_blank" rel="nofollow noopener">Teardown Letter</a></li><li><a href="https://taughttotrade.gumroad.com/l/field-edition?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=cm-stochastic-pop-method-2-chrismoody" target="_blank" rel="nofollow noopener">Free checklist</a></li><li><a href="https://taughttotrade.com/#prices">All prices</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="https://taughttotrade.com/#principles">How we work</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+</div>
+<div class="legal"><p>Educational tools only, not investment advice. Trading involves substantial risk of loss. No performance claims. You set your own alerts; nothing here sends buy/sell signals.</p><p>&copy; 2026 Taught to Trade</p></div>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0f6d58dfdf749eb83ae8e75100eb65c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
